@@ -1,0 +1,3064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Habit Board — Magnetic Routine Tracker</title>
+
+  <!-- PWA & Mobile Standalone App Metadata -->
+  <meta name="theme-color" content="#f8fafc" />
+  <meta name="description" content="Tactile magnetic-whiteboard habit and routine tracker with private GitHub Gist cloud sync." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Habit Board" />
+
+  <!-- Inline SVG Favicon & Apple Touch Icon (URL-encoded, no external dependencies) -->
+  <link
+    id="app-favicon"
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f172a'/%3E%3Crect x='14' y='14' width='100' height='100' rx='18' fill='%23f8fafc'/%3E%3Crect x='26' y='28' width='34' height='30' rx='8' fill='%2310b981'/%3E%3Crect x='68' y='28' width='34' height='30' rx='8' fill='%233b82f6'/%3E%3Crect x='26' y='66' width='34' height='30' rx='8' fill='%23f59e0b'/%3E%3Crect x='68' y='66' width='34' height='30' rx='8' fill='%23f43f5e'/%3E%3Ccircle cx='43' cy='34' r='3.5' fill='%23ffffff' fill-opacity='0.85'/%3E%3Ccircle cx='85' cy='34' r='3.5' fill='%23ffffff' fill-opacity='0.85'/%3E%3Ccircle cx='43' cy='72' r='3.5' fill='%23ffffff' fill-opacity='0.85'/%3E%3Ccircle cx='85' cy='72' r='3.5' fill='%23ffffff' fill-opacity='0.85'/%3E%3C/svg%3E"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f172a'/%3E%3Crect x='14' y='14' width='100' height='100' rx='18' fill='%23f8fafc'/%3E%3Crect x='26' y='28' width='34' height='30' rx='8' fill='%2310b981'/%3E%3Crect x='68' y='28' width='34' height='30' rx='8' fill='%233b82f6'/%3E%3Crect x='26' y='66' width='34' height='30' rx='8' fill='%23f59e0b'/%3E%3Crect x='68' y='66' width='34' height='30' rx='8' fill='%23f43f5e'/%3E%3Ccircle cx='43' cy='34' r='3.5' fill='%23ffffff' fill-opacity='0.85'/%3E%3Ccircle cx='85' cy='34' r='3.5' fill='%23ffffff' fill-opacity='0.85'/%3E%3Ccircle cx='43' cy='72' r='3.5' fill='%23ffffff' fill-opacity='0.85'/%3E%3Ccircle cx='85' cy='72' r='3.5' fill='%23ffffff' fill-opacity='0.85'/%3E%3C/svg%3E"
+  />
+
+  <!-- Dynamic Web App Manifest Injector for Standalone Install on Desktop & Mobile -->
+  <script>
+    (function attachDynamicManifest() {
+      try {
+        const iconSvg =
+          "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Crect x='56' y='56' width='400' height='400' rx='72' fill='%23f8fafc'/%3E%3Crect x='104' y='112' width='136' height='120' rx='32' fill='%2310b981'/%3E%3Crect x='272' y='112' width='136' height='120' rx='32' fill='%233b82f6'/%3E%3Crect x='104' y='264' width='136' height='120' rx='32' fill='%23f59e0b'/%3E%3Crect x='272' y='264' width='136' height='120' rx='32' fill='%23f43f5e'/%3E%3Ccircle cx='172' cy='136' r='14' fill='%23ffffff' fill-opacity='0.85'/%3E%3Ccircle cx='340' cy='136' r='14' fill='%23ffffff' fill-opacity='0.85'/%3E%3Ccircle cx='172' cy='288' r='14' fill='%23ffffff' fill-opacity='0.85'/%3E%3Ccircle cx='340' cy='288' r='14' fill='%23ffffff' fill-opacity='0.85'/%3E%3C/svg%3E";
+        const manifest = {
+          name: "Habit Board — Magnetic Routine Tracker",
+          short_name: "Habit Board",
+          description: "Tactile magnetic whiteboard habit and routine tracker.",
+          start_url: window.location.href.split("#")[0],
+          display: "standalone",
+          background_color: "#f8fafc",
+          theme_color: "#f8fafc",
+          icons: [
+            { src: iconSvg, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+            { src: iconSvg, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const manifestUrl = URL.createObjectURL(blob);
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = manifestUrl;
+        document.head.appendChild(link);
+      } catch (err) {
+        console.warn("Dynamic manifest attachment skipped:", err);
+      }
+    })();
+  </script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "system-ui", "-apple-system", "sans-serif"]
+          },
+          backgroundImage: {
+            "whiteboard-dots": "radial-gradient(#cbd5e1 1.1px, transparent 1.1px)"
+          },
+          backgroundSize: {
+            "whiteboard-grid": "22px 22px"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-slate-50 bg-whiteboard-dots bg-whiteboard-grid text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Main Application Shell -->
+  <div id="app" class="min-h-screen flex flex-col pb-12">
+
+    <!-- Sticky Whiteboard Top Bar -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/90 shadow-sm">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-col gap-3">
+
+        <!-- Top Row: Brand, Date, Cloud Sync Pill, Utility Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <!-- Left: Brand + Active Board Date -->
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center shadow-sm shrink-0">
+              <div class="grid grid-cols-2 gap-1 p-1.5">
+                <span class="w-2 h-2 rounded-sm bg-emerald-400"></span>
+                <span class="w-2 h-2 rounded-sm bg-blue-400"></span>
+                <span class="w-2 h-2 rounded-sm bg-amber-400"></span>
+                <span class="w-2 h-2 rounded-sm bg-rose-400"></span>
+              </div>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 truncate">Habit Board</h1>
+                <span id="active-date-badge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap"></span>
+              </div>
+              <p class="text-xs text-slate-500 hidden sm:block">Tactile Magnetic Routine Tracker</p>
+            </div>
+          </div>
+
+          <!-- Right: Sync Pill, Rewards, Trophies, History, Add Card, Settings -->
+          <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+            <!-- Cloud Sync Status Pill -->
+            <button
+              id="sync-status-pill"
+              type="button"
+              onclick="handleSyncPillClick()"
+              title="Cloud Sync Status — Click to configure or sync"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer select-none bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200/70"
+            >
+              <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+              <span id="sync-status-label">Local Only</span>
+            </button>
+
+            <!-- Reward Bank Button -->
+            <button
+              type="button"
+              onclick="openRewardsModal()"
+              class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-colors cursor-pointer"
+              title="Open Reward Bank"
+            >
+              <span>🪙</span>
+              <span id="header-bank-points">0</span>
+              <span class="hidden md:inline font-semibold text-amber-700">Bank</span>
+            </button>
+
+            <!-- Trophy Shelf Button -->
+            <button
+              type="button"
+              onclick="openTrophyModal()"
+              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition-colors cursor-pointer"
+              title="Mastered Habits Trophy Shelf"
+            >
+              <span>🏆</span>
+              <span id="header-trophy-count">0</span>
+            </button>
+
+            <!-- History & Streak Button -->
+            <button
+              type="button"
+              onclick="openHistoryModal()"
+              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition-colors cursor-pointer"
+              title="View 14-Day History & Streak"
+            >
+              <span>🔥</span>
+              <span id="header-streak-count">0</span>
+            </button>
+
+            <!-- Add Card CTA -->
+            <button
+              type="button"
+              onclick="openCardModal()"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white hover:bg-slate-800 shadow-sm transition-all cursor-pointer"
+            >
+              <span>＋</span>
+              <span>Add Card</span>
+            </button>
+
+            <!-- Settings Gear Button -->
+            <button
+              type="button"
+              onclick="openSettingsModal()"
+              aria-label="Settings and Cloud Sync"
+              title="Settings & Cloud Sync"
+              class="p-2 rounded-xl text-slate-600 bg-white border border-slate-200 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Second Row: Daily Progress Bar, Quota Pill, Rough Day Mode, End Day CTA -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 pt-2 border-t border-slate-100">
+          <!-- Progress & Controls -->
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 flex-1">
+            <!-- Score Display & Bar -->
+            <div class="flex items-center gap-2.5 flex-1 min-w-[200px] max-w-md">
+              <div class="text-xs font-extrabold text-slate-700 whitespace-nowrap">
+                <span id="today-earned-pts" class="text-base text-slate-900">0</span>
+                <span class="text-slate-400">/</span>
+                <span id="today-effective-quota">8</span> pts
+              </div>
+              <div class="flex-1 h-3 bg-slate-200/80 rounded-full overflow-hidden border border-slate-200 p-0.5">
+                <div
+                  id="today-progress-bar"
+                  class="h-full rounded-full bg-emerald-500 transition-all duration-300"
+                  style="width: 0%"
+                ></div>
+              </div>
+              <span id="today-surplus-badge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 whitespace-nowrap"></span>
+            </div>
+
+            <!-- Editable Daily Quota Pill -->
+            <button
+              id="quota-pill-btn"
+              type="button"
+              onclick="openQuotaModal()"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200/80 transition-colors cursor-pointer"
+              title="Click to adjust daily point quota"
+            >
+              <span>🎯 Quota:</span>
+              <span id="quota-pill-value" class="font-bold text-slate-900">8</span>
+              <span class="text-slate-400 text-[10px]">✎</span>
+            </button>
+
+            <!-- Rough Day Mode Toggle -->
+            <button
+              id="rough-day-btn"
+              type="button"
+              onclick="toggleRoughDayMode()"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition-all cursor-pointer"
+              title="Cuts daily quota in half and disables surplus bank points for today"
+            >
+              <span>🌧️</span>
+              <span>Rough Day</span>
+            </button>
+          </div>
+
+          <!-- End Day & Tally Action -->
+          <div class="flex items-center justify-between lg:justify-end gap-2">
+            <!-- Mini Pillar Legend (Desktop) -->
+            <div class="hidden xl:flex items-center gap-2 text-[11px] font-medium text-slate-500 mr-2">
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Body</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-500"></span>Work</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Life</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Shields</span>
+            </div>
+
+            <button
+              type="button"
+              onclick="initiateEndDay()"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition-all cursor-pointer"
+            >
+              <span>🌙</span>
+              <span>End Day &amp; Tally</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dynamic Contextual Banners Container (Morning Wrap-Up & Level-Up Prompts) -->
+    <div id="banners-container" class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-3 space-y-2.5 empty:hidden"></div>
+
+    <!-- View Filter Tabs Bar -->
+    <nav class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4 pb-2" aria-label="Board View Filters">
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" id="view-tabs">
+        <!-- Populated dynamically by renderViewTabs() -->
+      </div>
+    </nav>
+
+    <!-- Main Whiteboard Columns Area -->
+    <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-2 flex-1">
+      <div id="board-grid" class="grid gap-4 items-start">
+        <!-- Columns rendered dynamically by renderBoard() -->
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- Add / Edit Card + Idea Bank Modal -->
+  <div id="card-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3 sm:p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h2 id="card-modal-title" class="text-lg font-extrabold text-slate-900">Add Magnetic Card</h2>
+        <button type="button" onclick="closeModal('card-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">✕</button>
+      </div>
+
+      <!-- Modal Mode Tabs (Hidden when editing an existing card) -->
+      <div id="card-modal-tabs" class="px-5 pt-3 flex gap-2 border-b border-slate-100 bg-slate-50/70">
+        <button id="tab-btn-custom" type="button" onclick="switchCardModalTab('custom')" class="px-4 py-2 text-xs sm:text-sm font-bold border-b-2 transition-colors cursor-pointer">
+          Create Custom Card
+        </button>
+        <button id="tab-btn-ideas" type="button" onclick="switchCardModalTab('ideas')" class="px-4 py-2 text-xs sm:text-sm font-bold border-b-2 transition-colors cursor-pointer">
+          Curated Idea Bank (16)
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto flex-1 space-y-4">
+        <!-- Overload Guardrail Notice -->
+        <div id="overload-notice" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-900 flex items-start gap-2.5">
+          <span class="text-base leading-none mt-0.5">⚠️</span>
+          <div>
+            <p class="font-bold text-amber-900">Daily Deck Guardrail (<span id="overload-count">7</span> active Daily cards)</p>
+            <p class="mt-0.5 text-amber-800">Keeping 6–7 daily cards prevents decision fatigue. Consider pausing, swapping, or graduating a mastered habit instead of piling on.</p>
+          </div>
+        </div>
+
+        <!-- Tab 1: Custom Card Form -->
+        <form id="custom-card-form" onsubmit="handleSaveCard(event)" class="space-y-4">
+          <input type="hidden" id="edit-card-id" value="" />
+
+          <div>
+            <label for="card-title-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Card Title</label>
+            <input
+              id="card-title-input"
+              type="text"
+              required
+              maxlength="60"
+              placeholder="e.g., 15-Min Frog"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            />
+          </div>
+
+          <div>
+            <label for="card-desc-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Specific Definition of Done</label>
+            <textarea
+              id="card-desc-input"
+              rows="2"
+              required
+              maxlength="180"
+              placeholder="Make it concrete and unambiguous so there is zero guesswork."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            ></textarea>
+          </div>
+
+          <!-- Pillar & Points Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="card-pillar-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Life Pillar</label>
+              <select
+                id="card-pillar-input"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              >
+                <option value="green">🟢 Body &amp; Recovery</option>
+                <option value="blue">🔵 Work &amp; Deep Focus</option>
+                <option value="yellow">🟡 Life Maintenance</option>
+                <option value="red">🔴 Anti-Procrastination Shields</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Point Value (1–5)</label>
+              <div class="grid grid-cols-5 gap-1.5" id="points-selector">
+                <!-- Buttons 1-5 -->
+              </div>
+              <input type="hidden" id="card-points-input" value="2" />
+            </div>
+          </div>
+
+          <!-- Frequency & Sub-options -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="card-freq-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Frequency</label>
+              <select
+                id="card-freq-input"
+                onchange="updateFreqSubfields()"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              >
+                <option value="daily">Daily (Resets every day)</option>
+                <option value="weekly">Weekly Target (X times per week)</option>
+                <option value="interval">Rolling Interval (Cooldown in days)</option>
+                <option value="monthly">Monthly Bank (Resets on the 1st)</option>
+              </select>
+            </div>
+
+            <div id="freq-weekly-group" class="hidden">
+              <label for="card-weekly-target" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Times Per Week</label>
+              <input
+                id="card-weekly-target"
+                type="number"
+                min="1"
+                max="7"
+                value="3"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+            </div>
+
+            <div id="freq-interval-group" class="hidden">
+              <label for="card-interval-days" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Repeat Every (Days)</label>
+              <input
+                id="card-interval-days"
+                type="number"
+                min="2"
+                max="90"
+                value="7"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+            </div>
+
+            <div id="freq-bedtime-group" class="flex items-end pb-1">
+              <label class="inline-flex items-center gap-2.5 cursor-pointer select-none px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 w-full hover:bg-indigo-50/50 transition-colors">
+                <input id="card-bedtime-input" type="checkbox" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                <span class="text-xs font-semibold text-slate-700">🌙 Tag as Bedtime habit</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
+            <button type="button" onclick="closeModal('card-modal')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">
+              Cancel
+            </button>
+            <button type="submit" id="save-card-submit-btn" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white hover:bg-slate-800 shadow-sm cursor-pointer">
+              Add to Board
+            </button>
+          </div>
+        </form>
+
+        <!-- Tab 2: Curated Idea Bank -->
+        <div id="idea-bank-panel" class="hidden space-y-3">
+          <!-- Pillar Filter Chips -->
+          <div class="flex flex-wrap items-center gap-1.5" id="idea-filter-bar">
+            <!-- Rendered dynamically -->
+          </div>
+          <!-- Idea Cards List -->
+          <div id="idea-bank-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & GitHub Secret Gist Cloud Sync Modal -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3 sm:p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">⚙️</span>
+          <h2 class="text-lg font-extrabold text-slate-900">Settings &amp; Cloud Sync</h2>
+        </div>
+        <button type="button" onclick="closeModal('settings-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex-1 space-y-6">
+        <!-- Section 1: Cloud Sync (GitHub Secret Gist) -->
+        <section id="cloud-sync-section" class="space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+                <span>☁️</span>
+                <span>Cloud Sync (GitHub Secret Gist)</span>
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">Sync your board privately across desktop and mobile using your own Secret Gist.</p>
+            </div>
+            <span id="settings-sync-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap">
+              Not Connected
+            </span>
+          </div>
+
+          <!-- Local-Only Credentials Privacy Guarantee -->
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-600 flex items-start gap-2">
+            <span class="text-sm leading-none mt-0.5">🔒</span>
+            <span>Your GitHub Token and Gist ID stay <strong>strictly in this browser's localStorage</strong>. They are never uploaded into your Gist save file or included in JSON backups.</span>
+          </div>
+
+          <!-- Inline Sync Error / Success Feedback Box -->
+          <div id="sync-feedback-box" class="hidden rounded-xl p-3 text-xs border"></div>
+
+          <!-- Token Input -->
+          <div class="space-y-1">
+            <label for="sync-token-input" class="block text-xs font-bold text-slate-700">
+              GitHub Personal Access Token <span class="font-normal text-slate-400">(Gists: Read &amp; write)</span>
+            </label>
+            <div class="relative flex items-center">
+              <input
+                id="sync-token-input"
+                type="password"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="github_pat_... or ghp_..."
+                class="w-full pl-3.5 pr-11 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+              <button
+                type="button"
+                id="toggle-token-visibility-btn"
+                onclick="toggleTokenVisibility()"
+                aria-label="Show or hide token"
+                class="absolute right-2 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+              >
+                👁️
+              </button>
+            </div>
+          </div>
+
+          <!-- Gist ID Input + Copy Button -->
+          <div class="space-y-1">
+            <label for="sync-gist-input" class="block text-xs font-bold text-slate-700">
+              Secret Gist ID <span class="font-normal text-slate-400">(Leave blank to create a new one)</span>
+            </label>
+            <div class="flex items-center gap-2">
+              <input
+                id="sync-gist-input"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Paste existing Gist ID on your second device"
+                class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+              <button
+                id="copy-gist-id-btn"
+                type="button"
+                onclick="copyGistIdToClipboard()"
+                class="hidden px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-colors whitespace-nowrap cursor-pointer"
+              >
+                📋 Copy ID
+              </button>
+            </div>
+          </div>
+
+          <!-- Disconnected Action Buttons -->
+          <div id="sync-setup-actions" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+            <button
+              type="button"
+              id="btn-create-gist"
+              onclick="handleCreateAndSyncGist()"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition-colors cursor-pointer"
+            >
+              Create &amp; Sync Private Gist
+            </button>
+            <button
+              type="button"
+              id="btn-connect-gist"
+              onclick="handleConnectAndPullGist()"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white hover:bg-slate-800 shadow-sm transition-colors cursor-pointer"
+            >
+              Connect &amp; Pull from Gist
+            </button>
+          </div>
+
+          <!-- Connected Action Buttons -->
+          <div id="sync-connected-actions" class="hidden space-y-2.5 pt-1">
+            <div class="text-xs text-slate-500 flex items-center justify-between bg-emerald-50/70 border border-emerald-200 rounded-xl px-3.5 py-2.5">
+              <span class="font-semibold text-emerald-800">Auto-sync active on changes &amp; focus</span>
+              <span id="settings-last-synced" class="text-[11px] text-emerald-700 font-medium"></span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onclick="handleManualSyncNow()"
+                class="flex-1 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors cursor-pointer"
+              >
+                🔄 Sync Now
+              </button>
+              <button
+                type="button"
+                onclick="handleForcePullCloud()"
+                class="flex-1 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition-colors cursor-pointer"
+              >
+                ⬇️ Pull Cloud
+              </button>
+              <button
+                type="button"
+                onclick="promptDisconnectSync()"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition-colors cursor-pointer"
+              >
+                Disconnect
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <hr class="border-slate-200" />
+
+        <!-- Section 2: JSON Backup & Import -->
+        <section class="space-y-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900">💾 Local JSON Backup &amp; Restore</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Export your habits, history, trophies, and rewards (sync credentials are never exported).</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button
+              type="button"
+              onclick="exportStateJson()"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-800 border border-slate-200 hover:bg-slate-200/80 transition-colors cursor-pointer"
+            >
+              ⬇️ Export JSON Backup
+            </button>
+            <label class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-800 border border-slate-200 hover:bg-slate-200/80 transition-colors text-center cursor-pointer">
+              ⬆️ Import JSON Backup
+              <input id="import-json-input" type="file" accept="application/json,.json" onchange="handleImportStateJson(event)" class="hidden" />
+            </label>
+          </div>
+        </section>
+
+        <hr class="border-slate-200" />
+
+        <!-- Section 3: Board Reset -->
+        <section class="flex items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-800">Reset to Starter Deck</h3>
+            <p class="text-xs text-slate-500">Restore the default 14 cards and clear history/bank points.</p>
+          </div>
+          <button
+            type="button"
+            onclick="promptResetBoard()"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition-colors cursor-pointer whitespace-nowrap"
+          >
+            Reset Board
+          </button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- End Day & Tally Summary Modal -->
+  <div id="end-day-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3 sm:p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h2 class="text-lg font-extrabold text-slate-900">🌙 Close Day &amp; Tally</h2>
+        <button type="button" onclick="closeModal('end-day-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">✕</button>
+      </div>
+      <div id="end-day-modal-body" class="p-5 space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button type="button" onclick="closeModal('end-day-modal')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/70 cursor-pointer">
+          Not Yet
+        </button>
+        <button type="button" id="confirm-end-day-btn" onclick="executeEndDay()" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm cursor-pointer">
+          Close Day &amp; Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reward Bank Modal -->
+  <div id="rewards-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3 sm:p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-amber-50/60">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">🪙 Reward Bank</h2>
+          <p class="text-xs text-slate-600">Surplus points above your daily quota bank here.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="px-3.5 py-1.5 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 font-extrabold text-sm">
+            <span id="modal-bank-balance">0</span> pts
+          </div>
+          <button type="button" onclick="closeModal('rewards-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <!-- Reward Tabs -->
+      <div class="px-5 pt-2.5 flex gap-2 border-b border-slate-100 bg-slate-50/70">
+        <button id="reward-tab-shop" type="button" onclick="switchRewardTab('shop')" class="px-4 py-2 text-xs sm:text-sm font-bold border-b-2 cursor-pointer">Rewards Shop</button>
+        <button id="reward-tab-history" type="button" onclick="switchRewardTab('history')" class="px-4 py-2 text-xs sm:text-sm font-bold border-b-2 cursor-pointer">Redemption Log</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex-1 space-y-5">
+        <!-- Shop Panel -->
+        <div id="rewards-shop-panel" class="space-y-5">
+          <div id="rewards-list" class="space-y-4"></div>
+
+          <!-- Add Custom Reward Form -->
+          <form onsubmit="handleAddReward(event)" class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Add Custom Reward</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <input id="new-reward-title" type="text" required maxlength="50" placeholder="Reward title (e.g., Fancy pastry)" class="sm:col-span-6 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <input id="new-reward-cost" type="number" required min="1" max="500" value="10" placeholder="Pts" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <select id="new-reward-tier" class="sm:col-span-4 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <option value="small">Small Tier</option>
+                <option value="medium" selected>Medium Tier</option>
+                <option value="large">Large Tier</option>
+              </select>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 cursor-pointer">＋ Add Reward</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Redemption History Panel -->
+        <div id="rewards-history-panel" class="hidden space-y-2">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trophy Shelf Modal -->
+  <div id="trophy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3 sm:p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-emerald-50/50">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">🏆 Trophy Shelf</h2>
+          <p class="text-xs text-slate-600">Graduated automatic habits that no longer need a daily card.</p>
+        </div>
+        <button type="button" onclick="closeModal('trophy-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">✕</button>
+      </div>
+      <div id="trophy-list" class="p-5 overflow-y-auto flex-1 space-y-3">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 14-Day History & Stats Modal -->
+  <div id="history-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3 sm:p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h2 class="text-lg font-extrabold text-slate-900">🔥 14-Day History &amp; Streaks</h2>
+        <button type="button" onclick="closeModal('history-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">✕</button>
+      </div>
+      <div id="history-modal-body" class="p-5 overflow-y-auto flex-1 space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Quota Editor Modal -->
+  <div id="quota-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3 sm:p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-sm overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h2 class="text-base font-extrabold text-slate-900">🎯 Adjust Daily Quota</h2>
+        <button type="button" onclick="closeModal('quota-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="handleSaveQuota(event)" class="p-5 space-y-4">
+        <p class="text-xs text-slate-600">Set your daily target points. Aim for roughly 65–75% of your active daily deck so you stay consistent without burnout.</p>
+        <div class="flex items-center gap-3">
+          <input id="quota-input" type="number" min="1" max="40" required class="w-24 px-3.5 py-2.5 rounded-xl border border-slate-300 text-lg font-extrabold text-center focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <span class="text-sm font-semibold text-slate-600">points per day</span>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('quota-modal')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 cursor-pointer">Save Quota</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Generic Confirmation Modal (Replaces native confirm/alert) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3 sm:p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-sm overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100">
+        <h2 id="confirm-modal-title" class="text-base font-extrabold text-slate-900">Confirm Action</h2>
+      </div>
+      <div class="p-5">
+        <p id="confirm-modal-message" class="text-sm text-slate-600 leading-relaxed"></p>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button type="button" onclick="closeModal('confirm-modal')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200/70 cursor-pointer">
+          Cancel
+        </button>
+        <button id="confirm-modal-ok-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 cursor-pointer">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-[calc(100vw-2rem)] pointer-events-none"></div>
+
+  <!-- ================= APPLICATION LOGIC ================= -->
+  <script>
+    /* =========================================================================
+       1. CONSTANTS, PILLAR METADATA & STARTER DECK
+       ========================================================================= */
+    const STORAGE_KEY_STATE = "habit_board_v4_state";
+    const STORAGE_KEY_SYNC = "habit_board_v4_sync_creds";
+    const GIST_FILENAME = "habit-board-state.json";
+
+    const PILLARS = {
+      green: {
+        name: "Body & Recovery",
+        short: "Body",
+        bar: "bg-emerald-500",
+        dot: "bg-emerald-500",
+        cardTint: "bg-gradient-to-br from-white to-emerald-50/60 border-emerald-200/90",
+        leftAccent: "border-l-emerald-500",
+        badge: "bg-emerald-600 text-white",
+        pill: "bg-emerald-100 text-emerald-800 border-emerald-200"
+      },
+      blue: {
+        name: "Work & Deep Focus",
+        short: "Work",
+        bar: "bg-blue-500",
+        dot: "bg-blue-500",
+        cardTint: "bg-gradient-to-br from-white to-blue-50/60 border-blue-200/90",
+        leftAccent: "border-l-blue-500",
+        badge: "bg-blue-600 text-white",
+        pill: "bg-blue-100 text-blue-800 border-blue-200"
+      },
+      yellow: {
+        name: "Life Maintenance",
+        short: "Life",
+        bar: "bg-amber-400",
+        dot: "bg-amber-500",
+        cardTint: "bg-gradient-to-br from-white to-amber-50/60 border-amber-200/90",
+        leftAccent: "border-l-amber-500",
+        badge: "bg-amber-500 text-white",
+        pill: "bg-amber-100 text-amber-900 border-amber-200"
+      },
+      red: {
+        name: "Anti-Procrastination Shields",
+        short: "Shields",
+        bar: "bg-rose-500",
+        dot: "bg-rose-500",
+        cardTint: "bg-gradient-to-br from-white to-rose-50/60 border-rose-200/90",
+        leftAccent: "border-l-rose-500",
+        badge: "bg-rose-600 text-white",
+        pill: "bg-rose-100 text-rose-800 border-rose-200"
+      }
+    };
+
+    // 16 Curated Idea Bank habits & chores
+    const CURATED_IDEA_BANK = [
+      { title: "Away-From-Desk Lunch", description: "Eat lunch away from screens for at least 20 minutes", pillar: "green", points: 2, freq: "daily", bedtime: false },
+      { title: "Desk Reset", description: "Clear cups, clutter, and stray notes from workspace before stopping", pillar: "blue", points: 1, freq: "daily", bedtime: false },
+      { title: "Clean Morning", description: "No phone, news, or social scrolling for the first 30 mins awake", pillar: "red", points: 2, freq: "daily", bedtime: false },
+      { title: "Brain Dump", description: "Spend 5 mins capturing loose mental loops onto paper or notes", pillar: "blue", points: 1, freq: "daily", bedtime: false },
+      { title: "Protein + Produce", description: "Include a solid protein and fruit or vegetable in at least two meals", pillar: "green", points: 2, freq: "daily", bedtime: false },
+      { title: "Deep Kitchen Clean", description: "Scrub stovetop, wipe microwave interior, and clean cabinet fronts", pillar: "yellow", points: 3, freq: "interval", intervalDays: 14, bedtime: false },
+      { title: "Produce Rescue", description: "Audit fridge before grocery day and cook, prep, or toss aging items", pillar: "yellow", points: 1, freq: "weekly", weeklyTarget: 1, bedtime: false },
+      { title: "Doom Pile Sweep", description: "Clear one visual clutter hotspot for 15 unbroken minutes", pillar: "red", points: 2, freq: "weekly", weeklyTarget: 1, bedtime: false },
+      { title: "Car & Backpack Purge", description: "Remove trash, stray gear, and receipts from bag and car", pillar: "yellow", points: 2, freq: "interval", intervalDays: 14, bedtime: false },
+      { title: "Mobility Break", description: "5 minutes of shoulder, hip, and wrist stretching mid-afternoon", pillar: "green", points: 1, freq: "daily", bedtime: false },
+      { title: "Inbox Zero-ish", description: "Archive, reply, or snooze email and chat down to under 5 active items", pillar: "blue", points: 2, freq: "weekly", weeklyTarget: 2, bedtime: false },
+      { title: "Maker Time Block", description: "Protect a 90-minute uninterrupted deep-work block on your calendar", pillar: "blue", points: 3, freq: "weekly", weeklyTarget: 2, bedtime: false },
+      { title: "2-Minute Sweep", description: "Knock out three micro-tasks under 2 minutes instead of deferring them", pillar: "red", points: 2, freq: "daily", bedtime: false },
+      { title: "Fresh Bed Sheets", description: "Strip, wash, and remake the bed with clean linens", pillar: "yellow", points: 2, freq: "interval", intervalDays: 14, bedtime: false },
+      { title: "Backups & Updates", description: "Verify cloud backups, OS updates, and password manager health", pillar: "blue", points: 2, freq: "monthly", bedtime: false },
+      { title: "Wind-Down Lights", description: "Dim overhead lights and switch to a book or audio 30 mins before sleep", pillar: "green", points: 2, freq: "daily", bedtime: true }
+    ];
+
+    function buildStarterState() {
+      const today = getLocalDateStr();
+      return {
+        version: 4,
+        lastUpdated: new Date().toISOString(),
+        activeDate: today,
+        dailyQuota: 8,
+        roughDayMode: false,
+        bankPoints: 0,
+        streak: 0,
+        bestStreak: 0,
+        lastWeeklyResetWeek: getISOWeekKey(today),
+        lastMonthlyResetMonth: today.slice(0, 7),
+        levelUpDismissedUntil: null,
+        cards: [
+          // Today (7 Daily cards = 12 pts total against 8-pt default quota)
+          { id: "c-frog", title: "15-Min Frog", description: "Start my most avoided task for 15 unbroken minutes before noon", pillar: "red", points: 3, freq: "daily", bedtime: false, status: "today", homeStatus: "today", paused: false, completedDates: [] },
+          { id: "c-sprint", title: "1 Clean Sprint", description: "Complete one 45-min work block with Slack, Teams, and personal tabs closed", pillar: "blue", points: 2, freq: "daily", bedtime: false, status: "today", homeStatus: "today", paused: false, completedDates: [] },
+          { id: "c-shutdown", title: "Shutdown Note", description: "Write tomorrow's #1 first step before closing laptop", pillar: "blue", points: 1, freq: "daily", bedtime: false, status: "today", homeStatus: "today", paused: false, completedDates: [] },
+          { id: "c-phone", title: "Phone Parked", description: "Plug phone in outside arm's reach of bed by 10:30 PM", pillar: "red", points: 2, freq: "daily", bedtime: true, status: "today", homeStatus: "today", paused: false, completedDates: [] },
+          { id: "c-kitchen-close", title: "Kitchen Closed", description: "No snacks or heavy meals within 2 hours of bedtime", pillar: "green", points: 2, freq: "daily", bedtime: true, status: "today", homeStatus: "today", paused: false, completedDates: [] },
+          { id: "c-hydration", title: "Hydration Anchor", description: "Finish two full water bottles before 5:00 PM", pillar: "green", points: 1, freq: "daily", bedtime: false, status: "today", homeStatus: "today", paused: false, completedDates: [] },
+          { id: "c-kitchen-reset", title: "Nightly Kitchen Reset", description: "Sink empty, dishwasher loaded/run, counters wiped", pillar: "yellow", points: 1, freq: "daily", bedtime: false, status: "today", homeStatus: "today", paused: false, completedDates: [] },
+
+          // This Week (4 cards)
+          { id: "c-movement", title: "Movement Floor", description: "At least 20 mins of intentional exercise", pillar: "green", points: 3, freq: "weekly", weeklyTarget: 4, weeklyDone: 0, bedtime: false, status: "week", homeStatus: "week", paused: false, completedDates: [] },
+          { id: "c-admin", title: "Admin Blitz", description: "Knock out 3 small overdue tasks", pillar: "yellow", points: 2, freq: "weekly", weeklyTarget: 2, weeklyDone: 0, bedtime: false, status: "week", homeStatus: "week", paused: false, completedDates: [] },
+          { id: "c-laundry", title: "Laundry Finish Line", description: "Wash, dry, and put away", pillar: "yellow", points: 2, freq: "interval", intervalDays: 7, cooldownUntil: null, isDue: false, bedtime: false, status: "week", homeStatus: "week", paused: false, completedDates: [] },
+          { id: "c-vacuum", title: "Vacuum Floors", description: "Vacuum main living areas and bedroom", pillar: "yellow", points: 2, freq: "interval", intervalDays: 10, cooldownUntil: null, isDue: false, bedtime: false, status: "week", homeStatus: "week", paused: false, completedDates: [] },
+
+          // Monthly Bank (2 cards)
+          { id: "c-bills", title: "Money & Bills Check", description: "Review bank/credit balances and pay upcoming bills", pillar: "yellow", points: 1, freq: "monthly", monthlyDone: false, bedtime: false, status: "month", homeStatus: "month", paused: false, completedDates: [] },
+          { id: "c-health", title: "Health Maintenance", description: "Book or attend one overdue health appointment", pillar: "green", points: 3, freq: "monthly", monthlyDone: false, bedtime: false, status: "month", homeStatus: "month", paused: false, completedDates: [] },
+
+          // Cooldown / Paused (1 pre-paused seasonal card)
+          { id: "c-lawn", title: "Mow the Lawn", description: "Mow + quick edge/blow", pillar: "yellow", points: 3, freq: "interval", intervalDays: 10, cooldownUntil: null, isDue: false, bedtime: false, status: "cooldown", homeStatus: "week", paused: true, completedDates: [] }
+        ],
+        history: [],
+        trophies: [],
+        rewards: [
+          { id: "r-coffee", title: "Specialty Coffee or Bakery Treat", cost: 5, tier: "small" },
+          { id: "r-episode", title: "30 Min Guilt-Free Gaming / Show", cost: 5, tier: "small" },
+          { id: "r-takeout", title: "Favorite Takeout Dinner", cost: 15, tier: "medium" },
+          { id: "r-book", title: "New Book or Indie Game", cost: 15, tier: "medium" },
+          { id: "r-hobby", title: "Unplugged Half-Day Hobby Session", cost: 40, tier: "large" },
+          { id: "r-gear", title: "Desk / Gear Upgrade ($50+)", cost: 50, tier: "large" }
+        ],
+        redemptions: []
+      };
+    }
+
+    /* =========================================================================
+       2. RUNTIME STATE & SYNC CONTROLLER VARIABLES
+       ========================================================================= */
+    let state = null;
+    let currentView = "focus"; // 'focus' | 'week' | 'month' | 'cooldown' | 'all'
+    let ideaFilterPillar = "all";
+    let draggedCardId = null;
+    let confirmCallback = null;
+
+    // Cloud sync runtime status
+    let syncStatus = "local"; // 'local' | 'syncing' | 'synced' | 'offline' | 'error'
+    let syncErrorMessage = "";
+    let syncDebounceTimer = null;
+    let lastFocusReconcileAt = 0;
+    let isSyncInFlight = false;
+
+    /* =========================================================================
+       3. DATE & UTILITY HELPERS
+       ========================================================================= */
+    function getLocalDateStr(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseLocalDate(dateStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function addDays(dateStr, days) {
+      const dt = parseLocalDate(dateStr);
+      dt.setDate(dt.getDate() + days);
+      return getLocalDateStr(dt);
+    }
+
+    function diffDays(fromStr, toStr) {
+      const a = parseLocalDate(fromStr);
+      const b = parseLocalDate(toStr);
+      return Math.round((b - a) / 86400000);
+    }
+
+    function formatDisplayDate(dateStr) {
+      const dt = parseLocalDate(dateStr);
+      return dt.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+    }
+
+    function getISOWeekKey(dateStr) {
+      const dt = parseLocalDate(dateStr);
+      const temp = new Date(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate()));
+      const dayNum = temp.getUTCDay() || 7;
+      temp.setUTCDate(temp.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(temp.getUTCFullYear(), 0, 1));
+      const weekNo = Math.ceil(((temp - yearStart) / 86400000 + 1) / 7);
+      return `${temp.getUTCFullYear()}-W${String(weekNo).padStart(2, "0")}`;
+    }
+
+    function generateId(prefix = "c") {
+      return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function copyTextFallback(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
+    /* =========================================================================
+       4. PERSISTENCE & AUTOMATED CYCLE CHECKS
+       ========================================================================= */
+    function loadSyncCreds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_SYNC);
+        if (!raw) return { token: "", gistId: "", lastSyncedAt: null };
+        const parsed = JSON.parse(raw);
+        return {
+          token: typeof parsed.token === "string" ? parsed.token.trim() : "",
+          gistId: typeof parsed.gistId === "string" ? parsed.gistId.trim() : "",
+          lastSyncedAt: parsed.lastSyncedAt || null
+        };
+      } catch (err) {
+        return { token: "", gistId: "", lastSyncedAt: null };
+      }
+    }
+
+    function saveSyncCreds(creds) {
+      try {
+        localStorage.setItem(STORAGE_KEY_SYNC, JSON.stringify({
+          token: (creds.token || "").trim(),
+          gistId: (creds.gistId || "").trim(),
+          lastSyncedAt: creds.lastSyncedAt || null
+        }));
+      } catch (err) {
+        console.error("Failed saving sync creds:", err);
+      }
+    }
+
+    function clearSyncCreds() {
+      try {
+        localStorage.removeItem(STORAGE_KEY_SYNC);
+      } catch (err) {
+        console.error("Failed clearing sync creds:", err);
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_STATE);
+        if (!raw) return buildStarterState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.cards)) return buildStarterState();
+        return normalizeState(parsed);
+      } catch (err) {
+        console.error("Corrupted local state, loading starter deck:", err);
+        return buildStarterState();
+      }
+    }
+
+    function normalizeState(raw) {
+      const base = buildStarterState();
+      return {
+        ...base,
+        ...raw,
+        version: 4,
+        lastUpdated: raw.lastUpdated || new Date().toISOString(),
+        activeDate: raw.activeDate || getLocalDateStr(),
+        dailyQuota: Number(raw.dailyQuota) > 0 ? Number(raw.dailyQuota) : 8,
+        roughDayMode: Boolean(raw.roughDayMode),
+        bankPoints: Number(raw.bankPoints) || 0,
+        streak: Number(raw.streak) || 0,
+        bestStreak: Number(raw.bestStreak) || 0,
+        lastWeeklyResetWeek: raw.lastWeeklyResetWeek || getISOWeekKey(raw.activeDate || getLocalDateStr()),
+        lastMonthlyResetMonth: raw.lastMonthlyResetMonth || (raw.activeDate || getLocalDateStr()).slice(0, 7),
+        cards: Array.isArray(raw.cards) ? raw.cards.map(c => ({
+          ...c,
+          points: Math.max(1, Math.min(5, Number(c.points) || 1)),
+          pillar: PILLARS[c.pillar] ? c.pillar : "blue",
+          homeStatus: c.homeStatus || (c.freq === "daily" ? "today" : c.freq === "monthly" ? "month" : "week"),
+          completedDates: Array.isArray(c.completedDates) ? c.completedDates : []
+        })) : base.cards,
+        history: Array.isArray(raw.history) ? raw.history : [],
+        trophies: Array.isArray(raw.trophies) ? raw.trophies : [],
+        rewards: Array.isArray(raw.rewards) ? raw.rewards : base.rewards,
+        redemptions: Array.isArray(raw.redemptions) ? raw.redemptions : []
+      };
+    }
+
+    /**
+     * Checks whether any automated weekly, monthly, or interval cooldown transitions
+     * are due based on state.activeDate. Returns true if state was modified.
+     */
+    function runAutomatedCycles() {
+      let changed = false;
+      const activeDate = state.activeDate;
+
+      // 1. Monday weekly reset check
+      const currentWeekKey = getISOWeekKey(activeDate);
+      if (state.lastWeeklyResetWeek !== currentWeekKey) {
+        state.cards.forEach(card => {
+          if (card.freq === "weekly") {
+            card.weeklyDone = 0;
+          }
+        });
+        state.lastWeeklyResetWeek = currentWeekKey;
+        changed = true;
+      }
+
+      // 2. 1st-of-month reset check
+      const currentMonthKey = activeDate.slice(0, 7);
+      if (state.lastMonthlyResetMonth !== currentMonthKey) {
+        state.cards.forEach(card => {
+          if (card.freq === "monthly") {
+            card.monthlyDone = false;
+          }
+        });
+        state.lastMonthlyResetMonth = currentMonthKey;
+        changed = true;
+      }
+
+      // 3. Interval cooldown expiry check -> resurface in This Week with Due badge
+      state.cards.forEach(card => {
+        if (card.freq === "interval" && card.status === "cooldown" && !card.paused && card.cooldownUntil) {
+          if (activeDate >= card.cooldownUntil) {
+            card.status = "week";
+            card.cooldownUntil = null;
+            card.isDue = true;
+            changed = true;
+          }
+        }
+      });
+
+      return changed;
+    }
+
+    function saveState(shouldScheduleSync = true) {
+      state.lastUpdated = new Date().toISOString();
+      try {
+        localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(state));
+      } catch (err) {
+        console.error("Error writing state to localStorage:", err);
+        showToast("Warning: Could not write to browser storage.", "error");
+      }
+
+      if (shouldScheduleSync) {
+        scheduleDebouncedPush();
+      }
+    }
+
+    /* =========================================================================
+       5. GITHUB SECRET GIST CLOUD SYNC ENGINE
+       ========================================================================= */
+    function getGitHubHeaders(token) {
+      return {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Content-Type": "application/json"
+      };
+    }
+
+    function parseGitHubError(status, fallbackText = "") {
+      if (status === 401) {
+        return "Invalid or expired GitHub token (401). Double-check your token or generate a fresh one.";
+      }
+      if (status === 403) {
+        return "Permission denied (403). Ensure your Fine-Grained Token grants Account permissions → Gists: Read and write.";
+      }
+      if (status === 404) {
+        return "Secret Gist not found (404). Verify the Gist ID and make sure your token owns this Gist.";
+      }
+      if (status === 422) {
+        return "GitHub rejected the request format (422). Please verify your Gist ID and try again.";
+      }
+      return fallbackText || `GitHub API error (HTTP ${status}).`;
+    }
+
+    function setSyncStatus(status, message = "") {
+      syncStatus = status;
+      syncErrorMessage = message;
+      renderSyncStatusUI();
+    }
+
+    function renderSyncStatusUI() {
+      const pill = document.getElementById("sync-status-pill");
+      const dot = document.getElementById("sync-status-dot");
+      const label = document.getElementById("sync-status-label");
+      const settingsBadge = document.getElementById("settings-sync-badge");
+      const lastSyncedEl = document.getElementById("settings-last-synced");
+      const creds = loadSyncCreds();
+
+      if (!pill || !dot || !label) return;
+
+      const styles = {
+        local: {
+          pill: "bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200/70",
+          dot: "bg-slate-400",
+          text: "Local Only"
+        },
+        syncing: {
+          pill: "bg-indigo-50 text-indigo-700 border-indigo-200",
+          dot: "bg-indigo-500 animate-pulse",
+          text: "Syncing..."
+        },
+        synced: {
+          pill: "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100/70",
+          dot: "bg-emerald-500",
+          text: "Synced ✓"
+        },
+        offline: {
+          pill: "bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100/70",
+          dot: "bg-amber-500",
+          text: "Offline / Retry"
+        },
+        error: {
+          pill: "bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100/70",
+          dot: "bg-rose-500",
+          text: "Sync Error"
+        }
+      };
+
+      const cfg = styles[syncStatus] || styles.local;
+      pill.className = `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer select-none ${cfg.pill}`;
+      dot.className = `w-2 h-2 rounded-full ${cfg.dot}`;
+      label.textContent = cfg.text;
+      pill.title = syncErrorMessage || (creds.lastSyncedAt ? `Last synced: ${new Date(creds.lastSyncedAt).toLocaleTimeString()}` : "Configure GitHub Secret Gist Sync");
+
+      if (settingsBadge) {
+        if (creds.token && creds.gistId) {
+          settingsBadge.textContent = cfg.text;
+          settingsBadge.className = `text-[11px] font-bold px-2.5 py-1 rounded-full border whitespace-nowrap ${cfg.pill}`;
+        } else {
+          settingsBadge.textContent = "Not Connected";
+          settingsBadge.className = "text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap";
+        }
+      }
+
+      if (lastSyncedEl) {
+        lastSyncedEl.textContent = creds.lastSyncedAt
+          ? `Last sync: ${new Date(creds.lastSyncedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`
+          : "";
+      }
+    }
+
+    function showSyncFeedback(type, htmlMessage) {
+      const box = document.getElementById("sync-feedback-box");
+      if (!box) return;
+      box.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "text-emerald-800", "bg-rose-50", "border-rose-200", "text-rose-800", "bg-amber-50", "border-amber-200", "text-amber-800");
+      if (type === "success") {
+        box.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-800");
+      } else if (type === "warning") {
+        box.classList.add("bg-amber-50", "border-amber-200", "text-amber-800");
+      } else {
+        box.classList.add("bg-rose-50", "border-rose-200", "text-rose-800");
+      }
+      box.innerHTML = htmlMessage;
+    }
+
+    function clearSyncFeedback() {
+      const box = document.getElementById("sync-feedback-box");
+      if (box) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+      }
+    }
+
+    function scheduleDebouncedPush() {
+      const creds = loadSyncCreds();
+      if (!creds.token || !creds.gistId) {
+        setSyncStatus("local");
+        return;
+      }
+      if (syncDebounceTimer) clearTimeout(syncDebounceTimer);
+      setSyncStatus("syncing");
+      syncDebounceTimer = setTimeout(() => {
+        pushToGist();
+      }, 1200);
+    }
+
+    async function pushToGist() {
+      const creds = loadSyncCreds();
+      if (!creds.token || !creds.gistId) {
+        setSyncStatus("local");
+        return false;
+      }
+      if (!navigator.onLine) {
+        setSyncStatus("offline", "Browser is offline. Changes are saved locally.");
+        return false;
+      }
+
+      isSyncInFlight = true;
+      setSyncStatus("syncing");
+
+      try {
+        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(creds.gistId)}`, {
+          method: "PATCH",
+          headers: getGitHubHeaders(creds.token),
+          body: JSON.stringify({
+            description: "Habit Board Cloud Sync (Private Save File)",
+            files: {
+              [GIST_FILENAME]: {
+                content: JSON.stringify(state, null, 2)
+              }
+            }
+          })
+        });
+
+        if (!res.ok) {
+          const errMsg = parseGitHubError(res.status);
+          setSyncStatus("error", errMsg);
+          return false;
+        }
+
+        creds.lastSyncedAt = new Date().toISOString();
+        saveSyncCreds(creds);
+        setSyncStatus("synced");
+        return true;
+      } catch (err) {
+        setSyncStatus("offline", "Network error reaching GitHub. Saved locally.");
+        return false;
+      } finally {
+        isSyncInFlight = false;
+      }
+    }
+
+    async function fetchCloudStateFromGist(token, gistId) {
+      const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+        method: "GET",
+        cache: "no-store",
+        headers: getGitHubHeaders(token)
+      });
+
+      if (!res.ok) {
+        const error = new Error(parseGitHubError(res.status));
+        error.httpStatus = res.status;
+        throw error;
+      }
+
+      const gistData = await res.json();
+      const fileObj = gistData.files && gistData.files[GIST_FILENAME];
+      if (!fileObj) {
+        throw new Error(`This Gist does not contain "${GIST_FILENAME}". Check your Gist ID.`);
+      }
+
+      let rawContent = fileObj.content;
+      if (fileObj.truncated && fileObj.raw_url) {
+        const rawRes = await fetch(fileObj.raw_url, { cache: "no-store" });
+        if (!rawRes.ok) throw new Error("Failed downloading full Gist content.");
+        rawContent = await rawRes.text();
+      }
+
+      const parsed = JSON.parse(rawContent);
+      if (!parsed || !Array.isArray(parsed.cards)) {
+        throw new Error("Cloud save file is not a valid Habit Board state.");
+      }
+      return normalizeState(parsed);
+    }
+
+    /**
+     * Bidirectional timestamp reconciliation:
+     * Pulls if cloud is newer; pushes if local is newer; marks synced if identical.
+     */
+    async function reconcileWithGist(silent = true) {
+      const creds = loadSyncCreds();
+      if (!creds.token || !creds.gistId) {
+        setSyncStatus("local");
+        return;
+      }
+      if (isSyncInFlight) return;
+      if (!navigator.onLine) {
+        setSyncStatus("offline", "You are offline. Will retry when back online.");
+        return;
+      }
+
+      isSyncInFlight = true;
+      setSyncStatus("syncing");
+
+      try {
+        const cloudState = await fetchCloudStateFromGist(creds.token, creds.gistId);
+        const cloudTime = new Date(cloudState.lastUpdated || 0).getTime();
+        const localTime = new Date(state.lastUpdated || 0).getTime();
+
+        if (cloudTime > localTime) {
+          state = cloudState;
+          runAutomatedCycles();
+          localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(state));
+          creds.lastSyncedAt = new Date().toISOString();
+          saveSyncCreds(creds);
+          setSyncStatus("synced");
+          renderAll();
+          showToast("Pulled newer board state from Cloud Sync.", "info");
+        } else if (localTime > cloudTime) {
+          isSyncInFlight = false;
+          const pushed = await pushToGist();
+          if (pushed && !silent) {
+            showToast("Pushed local changes to Cloud Sync.", "success");
+          }
+          return;
+        } else {
+          creds.lastSyncedAt = new Date().toISOString();
+          saveSyncCreds(creds);
+          setSyncStatus("synced");
+          if (!silent) showToast("Already up to date with Cloud Sync.", "success");
+        }
+      } catch (err) {
+        if (err.httpStatus) {
+          setSyncStatus("error", err.message);
+          if (!silent) showSyncFeedback("error", escapeHtml(err.message));
+        } else if (!navigator.onLine || err.name === "TypeError") {
+          setSyncStatus("offline", "Could not reach GitHub. Saved locally.");
+          if (!silent) showSyncFeedback("warning", "Could not reach GitHub. Your board is saved locally and will sync when online.");
+        } else {
+          setSyncStatus("error", err.message);
+          if (!silent) showSyncFeedback("error", escapeHtml(err.message));
+        }
+      } finally {
+        isSyncInFlight = false;
+      }
+    }
+
+    async function handleCreateAndSyncGist() {
+      clearSyncFeedback();
+      const token = document.getElementById("sync-token-input").value.trim();
+      if (!token) {
+        showSyncFeedback("error", "Please paste your GitHub Personal Access Token first.");
+        return;
+      }
+      if (!navigator.onLine) {
+        showSyncFeedback("warning", "You appear to be offline. Connect to the internet to create a Secret Gist.");
+        return;
+      }
+
+      const btn = document.getElementById("btn-create-gist");
+      btn.disabled = true;
+      btn.textContent = "Creating Private Gist...";
+      setSyncStatus("syncing");
+
+      try {
+        state.lastUpdated = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(state));
+
+        const res = await fetch("https://api.github.com/gists", {
+          method: "POST",
+          headers: getGitHubHeaders(token),
+          body: JSON.stringify({
+            description: "Habit Board Cloud Sync (Private Save File)",
+            public: false,
+            files: {
+              [GIST_FILENAME]: {
+                content: JSON.stringify(state, null, 2)
+              }
+            }
+          })
+        });
+
+        if (!res.ok) {
+          const msg = parseGitHubError(res.status);
+          setSyncStatus("error", msg);
+          showSyncFeedback("error", escapeHtml(msg));
+          return;
+        }
+
+        const created = await res.json();
+        const newGistId = created.id;
+
+        saveSyncCreds({
+          token,
+          gistId: newGistId,
+          lastSyncedAt: new Date().toISOString()
+        });
+
+        populateSettingsModal();
+        setSyncStatus("synced");
+        showSyncFeedback(
+          "success",
+          `<strong>Private Gist Created &amp; Synced!</strong><br/>Your Secret Gist ID is <code class="font-mono font-bold bg-emerald-100 px-1.5 py-0.5 rounded">${escapeHtml(newGistId)}</code>. Copy it above and paste both your token and this ID on your second device.`
+        );
+        showToast("Private GitHub Gist created and synced!", "success");
+      } catch (err) {
+        const msg = "Network error reaching GitHub. Check your connection and try again.";
+        setSyncStatus("offline", msg);
+        showSyncFeedback("warning", msg);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Create & Sync Private Gist";
+      }
+    }
+
+    async function handleConnectAndPullGist() {
+      clearSyncFeedback();
+      const token = document.getElementById("sync-token-input").value.trim();
+      const gistId = document.getElementById("sync-gist-input").value.trim();
+
+      if (!token || !gistId) {
+        showSyncFeedback("error", "Enter both your GitHub Token and your existing Secret Gist ID to connect.");
+        return;
+      }
+      if (!navigator.onLine) {
+        showSyncFeedback("warning", "You appear to be offline. Connect to the internet to pull from GitHub.");
+        return;
+      }
+
+      const btn = document.getElementById("btn-connect-gist");
+      btn.disabled = true;
+      btn.textContent = "Connecting & Pulling...";
+      setSyncStatus("syncing");
+
+      try {
+        const cloudState = await fetchCloudStateFromGist(token, gistId);
+        state = cloudState;
+        runAutomatedCycles();
+        localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(state));
+
+        saveSyncCreds({
+          token,
+          gistId,
+          lastSyncedAt: new Date().toISOString()
+        });
+
+        populateSettingsModal();
+        setSyncStatus("synced");
+        renderAll();
+        showSyncFeedback("success", "<strong>Connected!</strong> Pulled your live Habit Board state from GitHub.");
+        showToast("Connected and synced from Secret Gist!", "success");
+      } catch (err) {
+        setSyncStatus("error", err.message);
+        showSyncFeedback("error", escapeHtml(err.message));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Connect & Pull from Gist";
+      }
+    }
+
+    async function handleManualSyncNow() {
+      clearSyncFeedback();
+      // Save any updated token/gistId edits first if present
+      const token = document.getElementById("sync-token-input").value.trim();
+      const gistId = document.getElementById("sync-gist-input").value.trim();
+      if (token && gistId) {
+        const creds = loadSyncCreds();
+        saveSyncCreds({ ...creds, token, gistId });
+      }
+      await reconcileWithGist(false);
+    }
+
+    async function handleForcePullCloud() {
+      clearSyncFeedback();
+      const creds = loadSyncCreds();
+      if (!creds.token || !creds.gistId) return;
+      setSyncStatus("syncing");
+      try {
+        const cloudState = await fetchCloudStateFromGist(creds.token, creds.gistId);
+        state = cloudState;
+        runAutomatedCycles();
+        localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(state));
+        creds.lastSyncedAt = new Date().toISOString();
+        saveSyncCreds(creds);
+        setSyncStatus("synced");
+        renderAll();
+        showSyncFeedback("success", "Pulled latest snapshot from your Secret Gist.");
+        showToast("Board refreshed from Cloud Sync.", "success");
+      } catch (err) {
+        setSyncStatus("error", err.message);
+        showSyncFeedback("error", escapeHtml(err.message));
+      }
+    }
+
+    function promptDisconnectSync() {
+      openConfirmModal({
+        title: "Disconnect Cloud Sync?",
+        message: "This removes your GitHub token and Gist ID from this browser only. Your local board data and your Secret Gist on GitHub will remain untouched.",
+        confirmLabel: "Disconnect",
+        danger: true,
+        onConfirm: () => {
+          clearSyncCreds();
+          setSyncStatus("local");
+          populateSettingsModal();
+          clearSyncFeedback();
+          showToast("Disconnected from GitHub Cloud Sync.", "info");
+        }
+      });
+    }
+
+    function handleSyncPillClick() {
+      const creds = loadSyncCreds();
+      if ((syncStatus === "offline" || syncStatus === "error") && creds.token && creds.gistId) {
+        openSettingsModal();
+        if (syncErrorMessage) {
+          showSyncFeedback(syncStatus === "offline" ? "warning" : "error", escapeHtml(syncErrorMessage));
+        }
+      } else {
+        openSettingsModal();
+      }
+    }
+
+    function toggleTokenVisibility() {
+      const input = document.getElementById("sync-token-input");
+      const btn = document.getElementById("toggle-token-visibility-btn");
+      if (input.type === "password") {
+        input.type = "text";
+        btn.textContent = "🙈";
+      } else {
+        input.type = "password";
+        btn.textContent = "👁️";
+      }
+    }
+
+    function copyGistIdToClipboard() {
+      const gistId = document.getElementById("sync-gist-input").value.trim();
+      if (!gistId) return;
+      const ok = copyTextFallback(gistId);
+      if (ok) {
+        showToast("Gist ID copied to clipboard!", "success");
+      } else {
+        showToast("Select and copy the Gist ID manually.", "warning");
+      }
+    }
+
+    /* =========================================================================
+       6. SCORE, MASTERY & LEVEL-UP CALCULATIONS
+       ========================================================================= */
+    function getEffectiveQuota() {
+      return state.roughDayMode ? Math.max(1, Math.ceil(state.dailyQuota / 2)) : state.dailyQuota;
+    }
+
+    function getDoneTodayCards() {
+      return state.cards.filter(c => c.status === "done");
+    }
+
+    function getTodayEarnedPoints() {
+      return getDoneTodayCards().reduce((sum, c) => sum + c.points, 0);
+    }
+
+    function getTodaySurplusPoints() {
+      if (state.roughDayMode) return 0;
+      return Math.max(0, getTodayEarnedPoints() - getEffectiveQuota());
+    }
+
+    function getActiveDailyCount() {
+      return state.cards.filter(c => c.freq === "daily" && !c.paused && c.status !== "cooldown").length;
+    }
+
+    /**
+     * Checks if a daily card qualifies for the "★ Mastered?" prompt:
+     * Either >= 85% completion over last 14 closed days (12+/14), OR 14-day consecutive streak.
+     */
+    function isCardMasteryEligible(card) {
+      if (card.freq !== "daily" || card.paused) return false;
+      const last14 = state.history.slice(-14);
+      if (last14.length < 14) return false;
+
+      let hits = 0;
+      let consecutive = 0;
+      let maxConsecutive = 0;
+      for (const entry of last14) {
+        const didComplete = Array.isArray(entry.completedIds) && entry.completedIds.includes(card.id);
+        if (didComplete) {
+          hits++;
+          consecutive++;
+          if (consecutive > maxConsecutive) maxConsecutive = consecutive;
+        } else {
+          consecutive = 0;
+        }
+      }
+      return hits >= 12 || maxConsecutive >= 14;
+    }
+
+    function isLevelUpEligible() {
+      const last14 = state.history.slice(-14);
+      if (last14.length < 14) return false;
+      if (state.levelUpDismissedUntil && state.activeDate < state.levelUpDismissedUntil) return false;
+      const metCount = last14.filter(h => h.metQuota).length;
+      return metCount >= 10;
+    }
+
+    /* =========================================================================
+       7. CARD ACTIONS & DRAG-AND-DROP
+       ========================================================================= */
+    function moveCard(cardId, targetStatus) {
+      const card = state.cards.find(c => c.id === cardId);
+      if (!card || card.status === targetStatus) return;
+
+      const prevStatus = card.status;
+
+      // Adjust weekly / monthly counters when entering or leaving "done"
+      if (targetStatus === "done" && prevStatus !== "done") {
+        if (card.freq === "weekly") {
+          card.weeklyDone = (card.weeklyDone || 0) + 1;
+        }
+        if (card.freq === "monthly") {
+          card.monthlyDone = true;
+        }
+        card.paused = false;
+      } else if (prevStatus === "done" && targetStatus !== "done") {
+        if (card.freq === "weekly") {
+          card.weeklyDone = Math.max(0, (card.weeklyDone || 0) - 1);
+        }
+        if (card.freq === "monthly") {
+          card.monthlyDone = false;
+        }
+      }
+
+      if (targetStatus === "cooldown") {
+        card.paused = true;
+      } else {
+        card.paused = false;
+        if (prevStatus === "cooldown") {
+          card.cooldownUntil = null;
+        }
+      }
+
+      card.status = targetStatus;
+      saveState();
+      renderAll();
+    }
+
+    function undoCard(cardId) {
+      const card = state.cards.find(c => c.id === cardId);
+      if (!card) return;
+      const dest = card.homeStatus || (card.freq === "daily" ? "today" : card.freq === "monthly" ? "month" : "week");
+      moveCard(cardId, dest);
+    }
+
+    function resumeCard(cardId) {
+      const card = state.cards.find(c => c.id === cardId);
+      if (!card) return;
+      card.paused = false;
+      card.cooldownUntil = null;
+      const dest = card.freq === "daily" ? "today" : card.freq === "monthly" ? "month" : "week";
+      card.status = dest;
+      saveState();
+      renderAll();
+      showToast(`Resumed "${card.title}"`, "info");
+    }
+
+    function promptDeleteCard(cardId) {
+      const card = state.cards.find(c => c.id === cardId);
+      if (!card) return;
+      openConfirmModal({
+        title: "Delete Habit Card?",
+        message: `Remove "${card.title}" from your board? Past history points will stay intact.`,
+        confirmLabel: "Delete Card",
+        danger: true,
+        onConfirm: () => {
+          state.cards = state.cards.filter(c => c.id !== cardId);
+          saveState();
+          renderAll();
+          showToast(`Deleted "${card.title}"`, "info");
+        }
+      });
+    }
+
+    function promptGraduateCard(cardId) {
+      const card = state.cards.find(c => c.id === cardId);
+      if (!card) return;
+      openConfirmModal({
+        title: "★ Graduate Mastered Habit?",
+        message: `"${card.title}" has hit 85%+ consistency over the last 14 days! Graduate it to your Trophy Shelf to free up space on your daily board?`,
+        confirmLabel: "Graduate to Trophy Shelf",
+        danger: false,
+        onConfirm: () => {
+          state.trophies.unshift({
+            id: generateId("tr"),
+            title: card.title,
+            description: card.description,
+            pillar: card.pillar,
+            points: card.points,
+            graduatedDate: state.activeDate
+          });
+          state.cards = state.cards.filter(c => c.id !== cardId);
+          saveState();
+          renderAll();
+          showToast(`🏆 "${card.title}" graduated to your Trophy Shelf!`, "success");
+        }
+      });
+    }
+
+    function restoreTrophyToBoard(trophyId) {
+      const idx = state.trophies.findIndex(t => t.id === trophyId);
+      if (idx === -1) return;
+      const tr = state.trophies[idx];
+      state.cards.unshift({
+        id: generateId("c"),
+        title: tr.title,
+        description: tr.description,
+        pillar: tr.pillar,
+        points: tr.points,
+        freq: "daily",
+        bedtime: false,
+        status: "today",
+        homeStatus: "today",
+        paused: false,
+        completedDates: []
+      });
+      state.trophies.splice(idx, 1);
+      saveState();
+      renderAll();
+      renderTrophyModal();
+      showToast(`Restored "${tr.title}" to Today.`, "info");
+    }
+
+    // Drag & Drop handlers
+    function handleDragStart(event, cardId) {
+      draggedCardId = cardId;
+      event.dataTransfer.effectAllowed = "move";
+      event.dataTransfer.setData("text/plain", cardId);
+      event.currentTarget.classList.add("opacity-50", "scale-[0.98]");
+    }
+
+    function handleDragEnd(event) {
+      draggedCardId = null;
+      event.currentTarget.classList.remove("opacity-50", "scale-[0.98]");
+      document.querySelectorAll("[data-drop-col]").forEach(el => {
+        el.classList.remove("ring-2", "ring-indigo-400", "bg-indigo-50/40");
+      });
+    }
+
+    function handleDragOver(event) {
+      event.preventDefault();
+      event.dataTransfer.dropEffect = "move";
+      event.currentTarget.classList.add("ring-2", "ring-indigo-400", "bg-indigo-50/40");
+    }
+
+    function handleDragLeave(event) {
+      event.currentTarget.classList.remove("ring-2", "ring-indigo-400", "bg-indigo-50/40");
+    }
+
+    function handleDrop(event, targetStatus) {
+      event.preventDefault();
+      event.currentTarget.classList.remove("ring-2", "ring-indigo-400", "bg-indigo-50/40");
+      const id = event.dataTransfer.getData("text/plain") || draggedCardId;
+      if (id) moveCard(id, targetStatus);
+    }
+
+    /* =========================================================================
+       8. HONOR-SYSTEM DAY CLOSING, ROUGH DAY & QUOTA
+       ========================================================================= */
+    function toggleRoughDayMode() {
+      state.roughDayMode = !state.roughDayMode;
+      saveState();
+      renderAll();
+      showToast(
+        state.roughDayMode
+          ? `Rough Day Mode ON — Quota halved to ${getEffectiveQuota()} pts (0 surplus banked).`
+          : `Rough Day Mode OFF — Full quota (${state.dailyQuota} pts) restored.`,
+        "info"
+      );
+    }
+
+    function openQuotaModal() {
+      document.getElementById("quota-input").value = state.dailyQuota;
+      openModal("quota-modal");
+    }
+
+    function handleSaveQuota(event) {
+      event.preventDefault();
+      const val = parseInt(document.getElementById("quota-input").value, 10);
+      if (isNaN(val) || val < 1 || val > 40) return;
+      state.dailyQuota = val;
+      saveState();
+      closeModal("quota-modal");
+      renderAll();
+      showToast(`Daily quota updated to ${val} pts.`, "success");
+    }
+
+    function acceptLevelUp() {
+      state.dailyQuota += 1;
+      state.levelUpDismissedUntil = addDays(state.activeDate, 14);
+      saveState();
+      renderAll();
+      showToast(`🎉 Leveled up! Daily quota is now ${state.dailyQuota} pts.`, "success");
+    }
+
+    function dismissLevelUp() {
+      state.levelUpDismissedUntil = addDays(state.activeDate, 14);
+      saveState();
+      renderBanners();
+    }
+
+    function initiateEndDay() {
+      const todayCalendar = getLocalDateStr();
+      const alreadyClosedToday = state.history.some(h => h.closedOnCalendarDate === todayCalendar);
+
+      if (alreadyClosedToday) {
+        openConfirmModal({
+          title: "Close Another Day Cycle?",
+          message: "You have already closed a day cycle today. Double-closing can advance your board date ahead of the calendar. Proceed to the Day Summary anyway?",
+          confirmLabel: "Continue to Summary",
+          danger: false,
+          onConfirm: () => openEndDaySummaryModal()
+        });
+      } else {
+        openEndDaySummaryModal();
+      }
+    }
+
+    function openEndDaySummaryModal() {
+      const earned = getTodayEarnedPoints();
+      const quota = getEffectiveQuota();
+      const surplus = getTodaySurplusPoints();
+      const metQuota = earned >= quota;
+      const doneCards = getDoneTodayCards();
+      const uncheckedBedtime = state.cards.filter(c => c.bedtime && c.status === "today");
+
+      const body = document.getElementById("end-day-modal-body");
+      body.innerHTML = `
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+          <span>Closing Board Date</span>
+          <span class="text-slate-900 font-bold">${escapeHtml(formatDisplayDate(state.activeDate))}</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="rounded-xl p-3 bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500">Earned</div>
+            <div class="text-xl font-extrabold text-slate-900">${earned} pts</div>
+          </div>
+          <div class="rounded-xl p-3 ${metQuota ? "bg-emerald-50 border-emerald-200" : "bg-rose-50 border-rose-200"} border">
+            <div class="text-[11px] font-semibold ${metQuota ? "text-emerald-700" : "text-rose-700"}">Quota</div>
+            <div class="text-xl font-extrabold ${metQuota ? "text-emerald-800" : "text-rose-800"}">${quota} pts</div>
+          </div>
+          <div class="rounded-xl p-3 bg-amber-50 border border-amber-200">
+            <div class="text-[11px] font-semibold text-amber-700">To Bank</div>
+            <div class="text-xl font-extrabold text-amber-800">+${surplus}</div>
+          </div>
+        </div>
+
+        ${state.roughDayMode ? `
+          <div class="rounded-xl bg-slate-100 border border-slate-200 p-3 text-xs text-slate-700">
+            🌧️ <strong>Rough Day Mode</strong> is active: quota halved to ${quota} pts and 0 surplus banked.
+          </div>
+        ` : ""}
+
+        ${uncheckedBedtime.length > 0 ? `
+          <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-3 text-xs text-indigo-900">
+            🌙 <strong>Unchecked Bedtime cards:</strong> ${uncheckedBedtime.map(c => escapeHtml(c.title)).join(", ")}. Make sure to check them off first if you completed them last night.
+          </div>
+        ` : ""}
+
+        <div class="text-xs text-slate-600 leading-relaxed">
+          ${metQuota
+            ? `✅ <strong>Quota met!</strong> Your streak will grow to <strong>${state.streak + 1} day${state.streak + 1 === 1 ? "" : "s"}</strong>.`
+            : `Your streak will reset to <strong>0</strong>. Every day is a clean slate.`
+          }
+          <br/>
+          <span class="text-slate-500">${doneCards.length} completed card${doneCards.length === 1 ? "" : "s"} will reset for the new day (interval chores will enter cooldown).</span>
+        </div>
+      `;
+
+      openModal("end-day-modal");
+    }
+
+    function executeEndDay() {
+      const closedDate = state.activeDate;
+      const todayCalendar = getLocalDateStr();
+      const doneCards = getDoneTodayCards();
+      const earned = getTodayEarnedPoints();
+      const quota = getEffectiveQuota();
+      const metQuota = earned >= quota;
+      const surplus = getTodaySurplusPoints();
+
+      // 1. Log history entry
+      state.history.push({
+        date: closedDate,
+        closedOnCalendarDate: todayCalendar,
+        points: earned,
+        quota,
+        metQuota,
+        roughDay: state.roughDayMode,
+        surplus,
+        completedIds: doneCards.map(c => c.id)
+      });
+      // Keep last 90 days of history
+      if (state.history.length > 90) {
+        state.history = state.history.slice(-90);
+      }
+
+      // 2. Bank surplus & update streaks
+      state.bankPoints += surplus;
+      if (metQuota) {
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      } else {
+        state.streak = 0;
+      }
+
+      // 3. Reset completed cards & move interval chores to cooldown
+      doneCards.forEach(card => {
+        if (!Array.isArray(card.completedDates)) card.completedDates = [];
+        if (!card.completedDates.includes(closedDate)) {
+          card.completedDates.push(closedDate);
+          if (card.completedDates.length > 60) card.completedDates = card.completedDates.slice(-60);
+        }
+
+        if (card.freq === "daily") {
+          card.status = "today";
+        } else if (card.freq === "weekly") {
+          card.status = "week";
+        } else if (card.freq === "monthly") {
+          card.monthlyDone = true;
+          card.status = "month";
+        } else if (card.freq === "interval") {
+          const days = Math.max(1, Number(card.intervalDays) || 7);
+          card.cooldownUntil = addDays(closedDate, days);
+          card.isDue = false;
+          card.paused = false;
+          card.status = "cooldown";
+        }
+      });
+
+      // 4. Advance activeDate cleanly
+      if (todayCalendar > closedDate) {
+        state.activeDate = todayCalendar;
+      } else {
+        state.activeDate = addDays(closedDate, 1);
+      }
+
+      // 5. Reset Rough Day Mode & run weekly/monthly/cooldown checks for new date
+      state.roughDayMode = false;
+      runAutomatedCycles();
+
+      saveState();
+      closeModal("end-day-modal");
+      renderAll();
+
+      showToast(
+        metQuota
+          ? `Day closed! +${surplus} pts banked • Streak: ${state.streak} 🔥`
+          : `Day closed! Fresh board ready for ${formatDisplayDate(state.activeDate)}.`,
+        metQuota ? "success" : "info"
+      );
+    }
+
+    /* =========================================================================
+       9. ADD / EDIT CARD MODAL & IDEA BANK
+       ========================================================================= */
+    function openCardModal(editId = null) {
+      const titleEl = document.getElementById("card-modal-title");
+      const tabsEl = document.getElementById("card-modal-tabs");
+      const submitBtn = document.getElementById("save-card-submit-btn");
+      const form = document.getElementById("custom-card-form");
+
+      form.reset();
+      document.getElementById("edit-card-id").value = "";
+      renderPointsSelector(2);
+
+      // Overload guardrail notice
+      const dailyCount = getActiveDailyCount();
+      const notice = document.getElementById("overload-notice");
+      document.getElementById("overload-count").textContent = dailyCount;
+      if (dailyCount >= 7 && !editId) {
+        notice.classList.remove("hidden");
+      } else {
+        notice.classList.add("hidden");
+      }
+
+      if (editId) {
+        const card = state.cards.find(c => c.id === editId);
+        if (!card) return;
+        titleEl.textContent = "Edit Magnetic Card";
+        submitBtn.textContent = "Save Changes";
+        tabsEl.classList.add("hidden");
+        switchCardModalTab("custom");
+
+        document.getElementById("edit-card-id").value = card.id;
+        document.getElementById("card-title-input").value = card.title;
+        document.getElementById("card-desc-input").value = card.description;
+        document.getElementById("card-pillar-input").value = card.pillar;
+        renderPointsSelector(card.points);
+        document.getElementById("card-freq-input").value = card.freq;
+        document.getElementById("card-weekly-target").value = card.weeklyTarget || 3;
+        document.getElementById("card-interval-days").value = card.intervalDays || 7;
+        document.getElementById("card-bedtime-input").checked = Boolean(card.bedtime);
+      } else {
+        titleEl.textContent = "Add Magnetic Card";
+        submitBtn.textContent = "Add to Board";
+        tabsEl.classList.remove("hidden");
+        switchCardModalTab("custom");
+        renderIdeaBank();
+      }
+
+      updateFreqSubfields();
+      openModal("card-modal");
+    }
+
+    function switchCardModalTab(tab) {
+      const customForm = document.getElementById("custom-card-form");
+      const ideaPanel = document.getElementById("idea-bank-panel");
+      const btnCustom = document.getElementById("tab-btn-custom");
+      const btnIdeas = document.getElementById("tab-btn-ideas");
+
+      if (tab === "ideas") {
+        customForm.classList.add("hidden");
+        ideaPanel.classList.remove("hidden");
+        btnIdeas.className = "px-4 py-2 text-xs sm:text-sm font-bold border-b-2 border-indigo-600 text-indigo-700 transition-colors cursor-pointer";
+        btnCustom.className = "px-4 py-2 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-colors cursor-pointer";
+        renderIdeaBank();
+      } else {
+        ideaPanel.classList.add("hidden");
+        customForm.classList.remove("hidden");
+        btnCustom.className = "px-4 py-2 text-xs sm:text-sm font-bold border-b-2 border-indigo-600 text-indigo-700 transition-colors cursor-pointer";
+        btnIdeas.className = "px-4 py-2 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-colors cursor-pointer";
+      }
+    }
+
+    function renderPointsSelector(selectedVal) {
+      document.getElementById("card-points-input").value = selectedVal;
+      const container = document.getElementById("points-selector");
+      container.innerHTML = [1, 2, 3, 4, 5].map(n => `
+        <button
+          type="button"
+          onclick="renderPointsSelector(${n})"
+          class="py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition-all cursor-pointer ${
+            n === selectedVal
+              ? "bg-slate-900 text-white border-slate-900 shadow-xs"
+              : "bg-white text-slate-600 border-slate-300 hover:bg-slate-100"
+          }"
+        >${n}</button>
+      `).join("");
+    }
+
+    function updateFreqSubfields() {
+      const freq = document.getElementById("card-freq-input").value;
+      document.getElementById("freq-weekly-group").classList.toggle("hidden", freq !== "weekly");
+      document.getElementById("freq-interval-group").classList.toggle("hidden", freq !== "interval");
+      document.getElementById("freq-bedtime-group").classList.toggle("hidden", freq !== "daily");
+    }
+
+    function handleSaveCard(event) {
+      event.preventDefault();
+      const editId = document.getElementById("edit-card-id").value;
+      const title = document.getElementById("card-title-input").value.trim();
+      const description = document.getElementById("card-desc-input").value.trim();
+      const pillar = document.getElementById("card-pillar-input").value;
+      const points = parseInt(document.getElementById("card-points-input").value, 10) || 2;
+      const freq = document.getElementById("card-freq-input").value;
+      const weeklyTarget = Math.max(1, Math.min(7, parseInt(document.getElementById("card-weekly-target").value, 10) || 3));
+      const intervalDays = Math.max(2, Math.min(90, parseInt(document.getElementById("card-interval-days").value, 10) || 7));
+      const bedtime = freq === "daily" ? document.getElementById("card-bedtime-input").checked : false;
+
+      if (!title || !description) return;
+
+      const defaultHome = freq === "daily" ? "today" : freq === "monthly" ? "month" : "week";
+
+      if (editId) {
+        const card = state.cards.find(c => c.id === editId);
+        if (card) {
+          const freqChanged = card.freq !== freq;
+          card.title = title;
+          card.description = description;
+          card.pillar = pillar;
+          card.points = points;
+          card.freq = freq;
+          card.bedtime = bedtime;
+          card.homeStatus = defaultHome;
+          if (freq === "weekly") {
+            card.weeklyTarget = weeklyTarget;
+            if (typeof card.weeklyDone !== "number") card.weeklyDone = 0;
+          }
+          if (freq === "interval") {
+            card.intervalDays = intervalDays;
+          }
+          if (freqChanged && card.status !== "done" && card.status !== "cooldown") {
+            card.status = defaultHome;
+          }
+        }
+        showToast(`Updated "${title}".`, "success");
+      } else {
+        state.cards.push({
+          id: generateId("c"),
+          title,
+          description,
+          pillar,
+          points,
+          freq,
+          weeklyTarget: freq === "weekly" ? weeklyTarget : undefined,
+          weeklyDone: freq === "weekly" ? 0 : undefined,
+          intervalDays: freq === "interval" ? intervalDays : undefined,
+          cooldownUntil: null,
+          isDue: false,
+          monthlyDone: freq === "monthly" ? false : undefined,
+          bedtime,
+          status: defaultHome,
+          homeStatus: defaultHome,
+          paused: false,
+          completedDates: []
+        });
+        showToast(`Added "${title}" to your board.`, "success");
+      }
+
+      saveState();
+      closeModal("card-modal");
+      renderAll();
+    }
+
+    function renderIdeaBank() {
+      const filterBar = document.getElementById("idea-filter-bar");
+      const list = document.getElementById("idea-bank-list");
+      const filters = [
+        { key: "all", label: "All (16)" },
+        { key: "green", label: "🟢 Body" },
+        { key: "blue", label: "🔵 Work" },
+        { key: "yellow", label: "🟡 Life" },
+        { key: "red", label: "🔴 Shields" }
+      ];
+
+      filterBar.innerHTML = filters.map(f => `
+        <button
+          type="button"
+          onclick="setIdeaFilter('${f.key}')"
+          class="px-3 py-1 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
+            ideaFilterPillar === f.key
+              ? "bg-slate-900 text-white border-slate-900"
+              : "bg-white text-slate-600 border-slate-200 hover:bg-slate-100"
+          }"
+        >${f.label}</button>
+      `).join("");
+
+      const existingTitles = new Set(state.cards.map(c => c.title.trim().toLowerCase()));
+      const items = CURATED_IDEA_BANK.filter(i => ideaFilterPillar === "all" || i.pillar === ideaFilterPillar);
+
+      list.innerHTML = items.map(item => {
+        const idx = CURATED_IDEA_BANK.indexOf(item);
+        const onBoard = existingTitles.has(item.title.trim().toLowerCase());
+        const p = PILLARS[item.pillar];
+        const freqLabel =
+          item.freq === "daily" ? "Daily" :
+          item.freq === "weekly" ? `${item.weeklyTarget}x/wk` :
+          item.freq === "interval" ? `Every ${item.intervalDays}d` : "Monthly";
+
+        return `
+          <div class="rounded-xl border border-l-4 ${p.cardTint} ${p.leftAccent} p-3 flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">${escapeHtml(item.title)}</h4>
+                <span class="shrink-0 text-[11px] font-extrabold px-2 py-0.5 rounded-full ${p.badge}">+${item.points}</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHtml(item.description)}</p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-200/60">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/90 text-slate-600 border border-slate-200">${freqLabel}</span>
+                ${item.bedtime ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">🌙 Bedtime</span>` : ""}
+              </div>
+              ${onBoard
+                ? `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">On Board ✓</span>`
+                : `<button type="button" onclick="addIdeaToBoard(${idx})" class="text-[11px] font-bold bg-slate-900 text-white hover:bg-slate-800 px-2.5 py-1 rounded-lg cursor-pointer">＋ Add</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setIdeaFilter(pillar) {
+      ideaFilterPillar = pillar;
+      renderIdeaBank();
+    }
+
+    function addIdeaToBoard(ideaIndex) {
+      const item = CURATED_IDEA_BANK[ideaIndex];
+      if (!item) return;
+      const defaultHome = item.freq === "daily" ? "today" : item.freq === "monthly" ? "month" : "week";
+      state.cards.push({
+        id: generateId("c"),
+        title: item.title,
+        description: item.description,
+        pillar: item.pillar,
+        points: item.points,
+        freq: item.freq,
+        weeklyTarget: item.weeklyTarget,
+        weeklyDone: item.freq === "weekly" ? 0 : undefined,
+        intervalDays: item.intervalDays,
+        cooldownUntil: null,
+        isDue: false,
+        monthlyDone: item.freq === "monthly" ? false : undefined,
+        bedtime: Boolean(item.bedtime),
+        status: defaultHome,
+        homeStatus: defaultHome,
+        paused: false,
+        completedDates: []
+      });
+
+      saveState();
+      renderAll();
+      renderIdeaBank();
+
+      // Update overload guardrail live
+      const dailyCount = getActiveDailyCount();
+      document.getElementById("overload-count").textContent = dailyCount;
+      document.getElementById("overload-notice").classList.toggle("hidden", dailyCount < 7);
+
+      showToast(`Added "${item.title}" to ${defaultHome === "today" ? "Today" : defaultHome === "week" ? "This Week" : "Monthly Bank"}.`, "success");
+    }
+
+    /* =========================================================================
+       10. REWARDS, TROPHIES, HISTORY & SETTINGS MODALS
+       ========================================================================= */
+    function openRewardsModal() {
+      switchRewardTab("shop");
+      renderRewardsModal();
+      openModal("rewards-modal");
+    }
+
+    function switchRewardTab(tab) {
+      const shop = document.getElementById("rewards-shop-panel");
+      const hist = document.getElementById("rewards-history-panel");
+      const btnShop = document.getElementById("reward-tab-shop");
+      const btnHist = document.getElementById("reward-tab-history");
+
+      if (tab === "history") {
+        shop.classList.add("hidden");
+        hist.classList.remove("hidden");
+        btnHist.className = "px-4 py-2 text-xs sm:text-sm font-bold border-b-2 border-amber-500 text-amber-800 cursor-pointer";
+        btnShop.className = "px-4 py-2 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 cursor-pointer";
+      } else {
+        hist.classList.add("hidden");
+        shop.classList.remove("hidden");
+        btnShop.className = "px-4 py-2 text-xs sm:text-sm font-bold border-b-2 border-amber-500 text-amber-800 cursor-pointer";
+        btnHist.className = "px-4 py-2 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 cursor-pointer";
+      }
+    }
+
+    function renderRewardsModal() {
+      document.getElementById("modal-bank-balance").textContent = state.bankPoints;
+      const tiers = [
+        { key: "small", label: "Small Treats", badge: "bg-emerald-100 text-emerald-800" },
+        { key: "medium", label: "Medium Rewards", badge: "bg-blue-100 text-blue-800" },
+        { key: "large", label: "Large Milestones", badge: "bg-purple-100 text-purple-800" }
+      ];
+
+      const listEl = document.getElementById("rewards-list");
+      listEl.innerHTML = tiers.map(t => {
+        const items = state.rewards.filter(r => r.tier === t.key);
+        if (items.length === 0) return "";
+        return `
+          <div class="space-y-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full text-[10px] ${t.badge}">${t.label}</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${items.map(r => {
+                const canAfford = state.bankPoints >= r.cost;
+                return `
+                  <div class="rounded-xl border border-slate-200 bg-white p-3 flex items-center justify-between gap-2 shadow-2xs">
+                    <div class="min-w-0">
+                      <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(r.title)}</div>
+                      <div class="text-xs font-bold text-amber-700 mt-0.5">🪙 ${r.cost} pts</div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        onclick="redeemReward('${r.id}')"
+                        ${canAfford ? "" : "disabled"}
+                        class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                          canAfford
+                            ? "bg-amber-500 text-white hover:bg-amber-600 cursor-pointer"
+                            : "bg-slate-100 text-slate-400 cursor-not-allowed"
+                        }"
+                      >Redeem</button>
+                      <button
+                        type="button"
+                        onclick="deleteReward('${r.id}')"
+                        title="Remove reward"
+                        class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer text-xs"
+                      >✕</button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const histEl = document.getElementById("rewards-history-panel");
+      if (state.redemptions.length === 0) {
+        histEl.innerHTML = `<p class="text-sm text-slate-500 text-center py-8">No rewards redeemed yet. Bank surplus points above your daily quota to unlock treats!</p>`;
+      } else {
+        histEl.innerHTML = state.redemptions.map(rd => `
+          <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+            <div>
+              <span class="font-bold text-slate-900">${escapeHtml(rd.rewardTitle)}</span>
+              <span class="text-xs text-slate-500 ml-2">${escapeHtml(formatDisplayDate(rd.date))}</span>
+            </div>
+            <span class="font-extrabold text-amber-700">-${rd.cost} pts</span>
+          </div>
+        `).join("");
+      }
+    }
+
+    function handleAddReward(event) {
+      event.preventDefault();
+      const title = document.getElementById("new-reward-title").value.trim();
+      const cost = Math.max(1, parseInt(document.getElementById("new-reward-cost").value, 10) || 10);
+      const tier = document.getElementById("new-reward-tier").value;
+      if (!title) return;
+      state.rewards.push({ id: generateId("r"), title, cost, tier });
+      document.getElementById("new-reward-title").value = "";
+      saveState();
+      renderRewardsModal();
+      showToast(`Added reward "${title}".`, "success");
+    }
+
+    function redeemReward(rewardId) {
+      const r = state.rewards.find(x => x.id === rewardId);
+      if (!r || state.bankPoints < r.cost) return;
+      state.bankPoints -= r.cost;
+      state.redemptions.unshift({
+        id: generateId("rd"),
+        rewardTitle: r.title,
+        cost: r.cost,
+        date: getLocalDateStr()
+      });
+      saveState();
+      renderAll();
+      renderRewardsModal();
+      showToast(`🎉 Redeemed "${r.title}"! Enjoy it!`, "success");
+    }
+
+    function deleteReward(rewardId) {
+      state.rewards = state.rewards.filter(r => r.id !== rewardId);
+      saveState();
+      renderRewardsModal();
+    }
+
+    function openTrophyModal() {
+      renderTrophyModal();
+      openModal("trophy-modal");
+    }
+
+    function renderTrophyModal() {
+      const list = document.getElementById("trophy-list");
+      if (state.trophies.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-8 space-y-2">
+            <div class="text-3xl">🏆</div>
+            <p class="text-sm font-bold text-slate-700">No graduated habits yet</p>
+            <p class="text-xs text-slate-500 max-w-xs mx-auto">When a daily habit hits 85%+ over 14 days, a gold <strong>★ Mastered?</strong> badge appears so you can graduate it here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = state.trophies.map(tr => {
+        const p = PILLARS[tr.pillar] || PILLARS.green;
+        return `
+          <div class="rounded-xl border border-l-4 ${p.cardTint} ${p.leftAccent} p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-bold text-slate-900">🏆 ${escapeHtml(tr.title)}</div>
+              <div class="text-xs text-slate-600 mt-0.5">${escapeHtml(tr.description)}</div>
+              <div class="text-[11px] font-semibold text-slate-500 mt-1">Graduated ${escapeHtml(formatDisplayDate(tr.graduatedDate))} • ${tr.points} pts</div>
+            </div>
+            <button
+              type="button"
+              onclick="restoreTrophyToBoard('${tr.id}')"
+              class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 cursor-pointer"
+            >Restore</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openHistoryModal() {
+      const body = document.getElementById("history-modal-body");
+      const last14 = state.history.slice(-14);
+      const metCount = last14.filter(h => h.metQuota).length;
+      const hitRate = last14.length > 0 ? Math.round((metCount / last14.length) * 100) : 0;
+
+      body.innerHTML = `
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="rounded-xl p-3 bg-orange-50 border border-orange-200">
+            <div class="text-[11px] font-semibold text-orange-700">Current Streak</div>
+            <div class="text-xl font-extrabold text-orange-900">${state.streak} 🔥</div>
+          </div>
+          <div class="rounded-xl p-3 bg-indigo-50 border border-indigo-200">
+            <div class="text-[11px] font-semibold text-indigo-700">Best Streak</div>
+            <div class="text-xl font-extrabold text-indigo-900">${state.bestStreak}</div>
+          </div>
+          <div class="rounded-xl p-3 bg-emerald-50 border border-emerald-200">
+            <div class="text-[11px] font-semibold text-emerald-700">14-Day Hit Rate</div>
+            <div class="text-xl font-extrabold text-emerald-900">${hitRate}%</div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Last 14 Closed Cycles</h3>
+          ${last14.length === 0
+            ? `<p class="text-xs text-slate-500 py-6 text-center bg-slate-50 rounded-xl border border-slate-200">Close your first day with <strong>End Day &amp; Tally</strong> to start building history.</p>`
+            : `<div class="space-y-1.5">
+                ${[...last14].reverse().map(h => `
+                  <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border ${h.metQuota ? "bg-emerald-50/60 border-emerald-200" : "bg-slate-50 border-slate-200"} text-xs">
+                    <div class="flex items-center gap-2">
+                      <span>${h.metQuota ? "✅" : "⬜"}</span>
+                      <span class="font-bold text-slate-900">${escapeHtml(formatDisplayDate(h.date))}</span>
+                      ${h.roughDay ? `<span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-bold">🌧️ Rough</span>` : ""}
+                    </div>
+                    <div class="flex items-center gap-2.5 font-bold">
+                      <span class="${h.metQuota ? "text-emerald-800" : "text-slate-600"}">${h.points} / ${h.quota} pts</span>
+                      ${h.surplus > 0 ? `<span class="text-amber-700">+${h.surplus} 🪙</span>` : ""}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>`
+          }
+        </div>
+      `;
+
+      openModal("history-modal");
+    }
+
+    function openSettingsModal() {
+      populateSettingsModal();
+      clearSyncFeedback();
+      openModal("settings-modal");
+    }
+
+    function populateSettingsModal() {
+      const creds = loadSyncCreds();
+      const tokenInput = document.getElementById("sync-token-input");
+      const gistInput = document.getElementById("sync-gist-input");
+      const copyBtn = document.getElementById("copy-gist-id-btn");
+      const setupActions = document.getElementById("sync-setup-actions");
+      const connectedActions = document.getElementById("sync-connected-actions");
+
+      tokenInput.value = creds.token || "";
+      tokenInput.type = "password";
+      document.getElementById("toggle-token-visibility-btn").textContent = "👁️";
+      gistInput.value = creds.gistId || "";
+
+      const isConnected = Boolean(creds.token && creds.gistId);
+      copyBtn.classList.toggle("hidden", !creds.gistId);
+      setupActions.classList.toggle("hidden", isConnected);
+      connectedActions.classList.toggle("hidden", !isConnected);
+      renderSyncStatusUI();
+    }
+
+    function exportStateJson() {
+      // Strictly export ONLY board state — never sync credentials
+      const payload = JSON.stringify(state, null, 2);
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `habit-board-backup-${getLocalDateStr()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Exported JSON backup (credentials excluded).", "success");
+    }
+
+    function handleImportStateJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || !Array.isArray(parsed.cards)) {
+            throw new Error("Invalid backup file format.");
+          }
+          state = normalizeState(parsed);
+          runAutomatedCycles();
+          saveState(true);
+          renderAll();
+          closeModal("settings-modal");
+          showToast("Backup imported successfully!", "success");
+        } catch (err) {
+          showToast("Failed to import JSON: invalid Habit Board file.", "error");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function promptResetBoard() {
+      openConfirmModal({
+        title: "Reset Board to Starter Deck?",
+        message: "This replaces all current cards, streaks, history, and banked points with the default starter deck. Your GitHub Sync connection stays active and will sync the reset.",
+        confirmLabel: "Reset Everything",
+        danger: true,
+        onConfirm: () => {
+          state = buildStarterState();
+          saveState(true);
+          closeModal("settings-modal");
+          renderAll();
+          showToast("Board reset to starter deck.", "info");
+        }
+      });
+    }
+
+    /* =========================================================================
+       11. MODAL & TOAST INFRASTRUCTURE
+       ========================================================================= */
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
+
+    function openConfirmModal({ title, message, confirmLabel = "Confirm", danger = false, onConfirm }) {
+      document.getElementById("confirm-modal-title").textContent = title;
+      document.getElementById("confirm-modal-message").textContent = message;
+      const okBtn = document.getElementById("confirm-modal-ok-btn");
+      okBtn.textContent = confirmLabel;
+      okBtn.className = danger
+        ? "px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 cursor-pointer"
+        : "px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer";
+      confirmCallback = onConfirm;
+      okBtn.onclick = () => {
+        closeModal("confirm-modal");
+        if (typeof confirmCallback === "function") confirmCallback();
+      };
+      openModal("confirm-modal");
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const palette = {
+        success: "bg-emerald-900 text-white border-emerald-700",
+        error: "bg-rose-900 text-white border-rose-700",
+        warning: "bg-amber-900 text-white border-amber-700",
+        info: "bg-slate-900 text-white border-slate-700"
+      };
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-lg text-xs font-semibold transition-all duration-300 translate-y-2 opacity-0 ${palette[type] || palette.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("translate-y-2", "opacity-0");
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    /* =========================================================================
+       12. UI RENDERERS
+       ========================================================================= */
+    function renderHeaderStats() {
+      const earned = getTodayEarnedPoints();
+      const quota = getEffectiveQuota();
+      const surplus = getTodaySurplusPoints();
+      const pct = Math.min(100, Math.round((earned / quota) * 100));
+
+      document.getElementById("active-date-badge").textContent = formatDisplayDate(state.activeDate);
+      document.getElementById("header-bank-points").textContent = state.bankPoints;
+      document.getElementById("header-trophy-count").textContent = state.trophies.length;
+      document.getElementById("header-streak-count").textContent = state.streak;
+
+      document.getElementById("today-earned-pts").textContent = earned;
+      document.getElementById("today-effective-quota").textContent = quota;
+      document.getElementById("quota-pill-value").textContent = state.dailyQuota;
+
+      const bar = document.getElementById("today-progress-bar");
+      bar.style.width = `${pct}%`;
+      bar.className = `h-full rounded-full transition-all duration-300 ${
+        earned >= quota ? "bg-emerald-500" : "bg-indigo-500"
+      }`;
+
+      const surplusBadge = document.getElementById("today-surplus-badge");
+      if (surplus > 0) {
+        surplusBadge.textContent = `+${surplus} bank`;
+        surplusBadge.classList.remove("hidden");
+      } else {
+        surplusBadge.classList.add("hidden");
+      }
+
+      const roughBtn = document.getElementById("rough-day-btn");
+      roughBtn.className = state.roughDayMode
+        ? "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border transition-all cursor-pointer bg-slate-800 text-white border-slate-800 shadow-xs"
+        : "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition-all cursor-pointer bg-white text-slate-600 border-slate-200 hover:bg-slate-100";
+    }
+
+    function renderBanners() {
+      const container = document.getElementById("banners-container");
+      const todayCalendar = getLocalDateStr();
+      let html = "";
+
+      // 1. Non-destructive Morning Wrap-Up Banner
+      if (todayCalendar > state.activeDate) {
+        html += `
+          <div class="rounded-2xl bg-gradient-to-r from-indigo-50 via-white to-amber-50 border border-indigo-200/90 p-3.5 sm:px-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <span class="text-xl leading-none mt-0.5">☀️</span>
+              <div class="text-xs sm:text-sm text-slate-700">
+                <p class="font-extrabold text-slate-900">Morning Wrap-Up — Board is still on ${escapeHtml(formatDisplayDate(state.activeDate))}</p>
+                <p class="text-xs text-slate-600 mt-0.5">Check off any <strong>🌙 Bedtime</strong> cards from last night, then click <strong>End Day &amp; Tally</strong> to start ${escapeHtml(formatDisplayDate(todayCalendar))}.</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="initiateEndDay()"
+              class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-xs cursor-pointer"
+            >
+              End Day &amp; Tally →
+            </button>
+          </div>
+        `;
+      }
+
+      // 2. User-Approved Level-Up Prompt (10+ of last 14 days hit quota)
+      if (isLevelUpEligible()) {
+        const last14 = state.history.slice(-14);
+        const metCount = last14.filter(h => h.metQuota).length;
+        html += `
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <span class="text-xl leading-none mt-0.5">🚀</span>
+              <div class="text-xs sm:text-sm text-emerald-950">
+                <p class="font-extrabold">Ready to Level Up?</p>
+                <p class="text-xs text-emerald-800 mt-0.5">You hit your daily quota on <strong>${metCount} of your last 14 days</strong>! Bump your daily quota from <strong>${state.dailyQuota}</strong> to <strong>${state.dailyQuota + 1} pts</strong>?</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="dismissLevelUp()" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-emerald-800 hover:bg-emerald-100 cursor-pointer">Not Yet</button>
+              <button type="button" onclick="acceptLevelUp()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer">+1 pt Quota</button>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderViewTabs() {
+      const counts = {
+        today: state.cards.filter(c => c.status === "today").length,
+        done: state.cards.filter(c => c.status === "done").length,
+        week: state.cards.filter(c => c.status === "week").length,
+        month: state.cards.filter(c => c.status === "month").length,
+        cooldown: state.cards.filter(c => c.status === "cooldown").length
+      };
+      const dueCount = state.cards.filter(c => c.status === "week" && c.isDue).length;
+
+      const tabs = [
+        { key: "focus", label: "Focus View", count: `${counts.today} · ${counts.done}` },
+        { key: "week", label: "This Week", count: counts.week, badgeAlert: dueCount > 0 ? `${dueCount} due` : "" },
+        { key: "month", label: "Monthly", count: counts.month },
+        { key: "cooldown", label: "Cooldown / Paused", count: counts.cooldown },
+        { key: "all", label: "All Columns", count: state.cards.length }
+      ];
+
+      document.getElementById("view-tabs").innerHTML = tabs.map(t => {
+        const active = currentView === t.key;
+        return `
+          <button
+            type="button"
+            onclick="setView('${t.key}')"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer border ${
+              active
+                ? "bg-slate-900 text-white border-slate-900 shadow-sm"
+                : "bg-white/90 text-slate-600 border-slate-200 hover:bg-white hover:text-slate-900"
+            }"
+          >
+            <span>${t.label}</span>
+            <span class="text-[11px] px-1.5 py-0.5 rounded-full ${active ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"}">${t.count}</span>
+            ${t.badgeAlert ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-amber-400 text-amber-950">${t.badgeAlert}</span>` : ""}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function setView(viewKey) {
+      currentView = viewKey;
+      renderViewTabs();
+      renderBoard();
+    }
+
+    function renderPillarBalanceBar(doneCards) {
+      const totals = { green: 0, blue: 0, yellow: 0, red: 0 };
+      let sum = 0;
+      doneCards.forEach(c => {
+        if (totals[c.pillar] !== undefined) {
+          totals[c.pillar] += c.points;
+          sum += c.points;
+        }
+      });
+
+      const segments = sum === 0
+        ? `<div class="h-full w-full bg-slate-200/80"></div>`
+        : Object.keys(totals).map(k => {
+            if (totals[k] === 0) return "";
+            const pct = (totals[k] / sum) * 100;
+            return `<div class="${PILLARS[k].bar} h-full transition-all duration-300" style="width:${pct}%" title="${PILLARS[k].name}: ${totals[k]} pts"></div>`;
+          }).join("");
+
+      const legend = Object.keys(totals).map(k => `
+        <span class="inline-flex items-center gap-1 text-[11px] font-semibold ${totals[k] > 0 ? "text-slate-700" : "text-slate-400"}">
+          <span class="w-2 h-2 rounded-full ${PILLARS[k].dot}"></span>
+          <span>${PILLARS[k].short} ${totals[k]}</span>
+        </span>
+      `).join("");
+
+      return `
+        <div class="rounded-xl bg-white/90 border border-slate-200/90 p-2.5 space-y-2 shadow-2xs">
+          <div class="flex items-center justify-between text-[11px] font-bold text-slate-500">
+            <span>PILLAR BALANCE</span>
+            <span class="text-slate-800">${sum} pts earned</span>
+          </div>
+          <div class="h-2.5 w-full rounded-full overflow-hidden flex bg-slate-100">
+            ${segments}
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            ${legend}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCardHtml(card) {
+      const p = PILLARS[card.pillar] || PILLARS.blue;
+      const mastered = isCardMasteryEligible(card);
+
+      // Build status & frequency badges
+      let badges = [];
+      if (card.bedtime) {
+        badges.push(`<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200">🌙 Bedtime</span>`);
+      }
+      if (card.freq === "weekly") {
+        const done = card.weeklyDone || 0;
+        const target = card.weeklyTarget || 3;
+        const met = done >= target;
+        badges.push(`<span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${met ? "bg-emerald-100 text-emerald-800 border-emerald-200" : "bg-white/90 text-slate-600 border-slate-200"}">${met ? "✓ " : ""}${done}/${target} wk</span>`);
+      } else if (card.freq === "interval") {
+        if (card.status === "cooldown" && !card.paused && card.cooldownUntil) {
+          const daysLeft = Math.max(0, diffDays(state.activeDate, card.cooldownUntil));
+          badges.push(`<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200">⏳ ${daysLeft}d left</span>`);
+        } else {
+          badges.push(`<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/90 text-slate-600 border border-slate-200">Every ${card.intervalDays}d</span>`);
+        }
+        if (card.isDue && card.status === "week") {
+          badges.push(`<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-amber-950">Due</span>`);
+        }
+      } else if (card.freq === "monthly") {
+        badges.push(`<span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${card.monthlyDone ? "bg-emerald-100 text-emerald-800 border-emerald-200" : "bg-white/90 text-slate-600 border-slate-200"}">${card.monthlyDone ? "✓ Done this mo" : "Monthly"}</span>`);
+      }
+      if (card.paused) {
+        badges.push(`<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">⏸ Paused</span>`);
+      }
+
+      // Build one-tap action buttons tailored to column
+      let primaryActions = "";
+      if (card.status === "today") {
+        primaryActions = `
+          <button type="button" onclick="moveCard('${card.id}', 'done')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-2xs transition-colors cursor-pointer">✓ Done</button>
+          ${card.homeStatus !== "today"
+            ? `<button type="button" onclick="moveCard('${card.id}', '${card.homeStatus}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer">↩ Back</button>`
+            : `<button type="button" onclick="moveCard('${card.id}', 'cooldown')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer" title="Pause card">⏸ Pause</button>`
+          }
+        `;
+      } else if (card.status === "done") {
+        primaryActions = `
+          <button type="button" onclick="undoCard('${card.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition-colors cursor-pointer">↩ Undo</button>
+        `;
+      } else if (card.status === "week" || card.status === "month") {
+        primaryActions = `
+          <button type="button" onclick="moveCard('${card.id}', 'done')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-2xs transition-colors cursor-pointer">✓ Done</button>
+          <button type="button" onclick="moveCard('${card.id}', 'today')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition-colors cursor-pointer">→ Today</button>
+          <button type="button" onclick="moveCard('${card.id}', 'cooldown')" class="px-2 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-500 border border-slate-200 hover:bg-slate-100 cursor-pointer" title="Pause">⏸</button>
+        `;
+      } else if (card.status === "cooldown") {
+        primaryActions = `
+          <button type="button" onclick="resumeCard('${card.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition-colors cursor-pointer">▶ Resume</button>
+        `;
+      }
+
+      return `
+        <article
+          draggable="true"
+          ondragstart="handleDragStart(event, '${card.id}')"
+          ondragend="handleDragEnd(event)"
+          class="group relative rounded-2xl border border-l-[5px] ${p.cardTint} ${p.leftAccent} p-3.5 shadow-sm hover:shadow-md transition-all select-none cursor-grab active:cursor-grabbing ${card.status === "done" ? "opacity-95" : ""}"
+        >
+          <!-- Tactile Magnet Pin Dot Accent -->
+          <div class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full ${p.dot} ring-2 ring-white shadow-xs opacity-90"></div>
+
+          <!-- Header Row: Title + Bold Top-Right Point Badge -->
+          <div class="flex items-start justify-between gap-2.5">
+            <h3 class="text-sm font-extrabold text-slate-900 leading-snug ${card.status === "done" ? "line-through decoration-slate-400/80 text-slate-600" : ""}">
+              ${escapeHtml(card.title)}
+            </h3>
+            <span class="shrink-0 inline-flex items-center justify-center min-w-[2.1rem] px-2 py-0.5 rounded-full text-xs font-extrabold shadow-2xs ${p.badge}">
+              ${card.points} pt
+            </span>
+          </div>
+
+          <!-- Concrete Definition of Done -->
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(card.description)}</p>
+
+          <!-- Tags & Mastery Prompt Row -->
+          ${(badges.length > 0 || mastered) ? `
+            <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
+              ${badges.join("")}
+              ${mastered ? `
+                <button
+                  type="button"
+                  onclick="promptGraduateCard('${card.id}')"
+                  class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 border border-amber-300 hover:bg-amber-300 transition-colors cursor-pointer"
+                  title="You've hit 85%+ consistency! Click to graduate to Trophy Shelf."
+                >★ Mastered?</button>
+              ` : ""}
+            </div>
+          ` : ""}
+
+          <!-- Action Footer -->
+          <div class="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-slate-200/70">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              ${primaryActions}
+            </div>
+            <div class="flex items-center gap-0.5 opacity-80 sm:opacity-60 group-hover:opacity-100 transition-opacity">
+              <button type="button" onclick="openCardModal('${card.id}')" title="Edit card" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-white/90 cursor-pointer text-xs">✎</button>
+              <button type="button" onclick="promptDeleteCard('${card.id}')" title="Delete card" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer text-xs">✕</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderColumnHtml({ key, title, subtitle, icon, emptyText, includeBalanceBar = false }) {
+      const cards = state.cards.filter(c => c.status === key);
+      const colPts = cards.reduce((s, c) => s + c.points, 0);
+
+      return `
+        <section
+          data-drop-col="${key}"
+          ondragover="handleDragOver(event)"
+          ondragleave="handleDragLeave(event)"
+          ondrop="handleDrop(event, '${key}')"
+          class="rounded-2xl bg-slate-100/85 border border-slate-200/90 p-3.5 sm:p-4 flex flex-col gap-3 min-h-[260px] transition-all shadow-inner"
+        >
+          <!-- Column Header -->
+          <div class="flex items-center justify-between gap-2 px-0.5">
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-1.5">
+                <span>${icon}</span>
+                <span>${title}</span>
+              </h2>
+              <p class="text-[11px] text-slate-500">${subtitle}</p>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 shadow-2xs">
+                ${cards.length} · ${colPts} pts
+              </span>
+            </div>
+          </div>
+
+          ${includeBalanceBar ? renderPillarBalanceBar(cards) : ""}
+
+          <!-- Cards Stack -->
+          <div class="flex flex-col gap-3 flex-1">
+            ${cards.length > 0
+              ? cards.map(renderCardHtml).join("")
+              : `<div class="flex-1 rounded-xl border-2 border-dashed border-slate-300/80 flex items-center justify-center p-6 text-center text-xs font-medium text-slate-400">${escapeHtml(emptyText)}</div>`
+            }
+          </div>
+        </section>
+      `;
+    }
+
+    function renderBoard() {
+      const grid = document.getElementById("board-grid");
+      const allCols = {
+        today: {
+          key: "today",
+          title: "Today",
+          subtitle: "Active magnetic cards for this cycle",
+          icon: "📌",
+          emptyText: "All cleared! Pull a bonus card from This Week or relax."
+        },
+        done: {
+          key: "done",
+          title: "Done Today",
+          subtitle: "Completed cards & live pillar balance",
+          icon: "✅",
+          emptyText: "Tap ✓ Done or drag cards here as you complete them.",
+          includeBalanceBar: true
+        },
+        week: {
+          key: "week",
+          title: "This Week",
+          subtitle: "Weekly targets & due rolling chores",
+          icon: "📅",
+          emptyText: "No weekly cards right now."
+        },
+        month: {
+          key: "month",
+          title: "Monthly Bank",
+          subtitle: "High-leverage monthly check-ins",
+          icon: "🗓️",
+          emptyText: "No monthly cards right now."
+        },
+        cooldown: {
+          key: "cooldown",
+          title: "Cooldown / Paused",
+          subtitle: "Resting interval chores & seasonal cards",
+          icon: "⏸️",
+          emptyText: "No cards resting in cooldown or paused."
+        }
+      };
+
+      let colsToShow = [];
+      if (currentView === "focus") {
+        grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4 items-start";
+        colsToShow = [allCols.today, allCols.done];
+      } else if (currentView === "week") {
+        grid.className = "grid grid-cols-1 max-w-2xl mx-auto gap-4 items-start";
+        colsToShow = [allCols.week];
+      } else if (currentView === "month") {
+        grid.className = "grid grid-cols-1 max-w-2xl mx-auto gap-4 items-start";
+        colsToShow = [allCols.month];
+      } else if (currentView === "cooldown") {
+        grid.className = "grid grid-cols-1 max-w-2xl mx-auto gap-4 items-start";
+        colsToShow = [allCols.cooldown];
+      } else {
+        grid.className = "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4 items-start";
+        colsToShow = [allCols.today, allCols.done, allCols.week, allCols.month, allCols.cooldown];
+      }
+
+      grid.innerHTML = colsToShow.map(renderColumnHtml).join("");
+    }
+
+    function renderAll() {
+      renderHeaderStats();
+      renderBanners();
+      renderViewTabs();
+      renderBoard();
+      renderSyncStatusUI();
+    }
+
+    /* =========================================================================
+       13. INITIALIZATION & GLOBAL EVENT LISTENERS
+       ========================================================================= */
+    function triggerFocusReconcile() {
+      const now = Date.now();
+      if (now - lastFocusReconcileAt < 15000) return; // Throttle to once per 15s
+      lastFocusReconcileAt = now;
+
+      // Also refresh banners in case midnight passed while tab was backgrounded
+      renderBanners();
+      reconcileWithGist(true);
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        ["card-modal", "settings-modal", "end-day-modal", "rewards-modal", "trophy-modal", "history-modal", "quota-modal", "confirm-modal"].forEach(closeModal);
+      }
+    });
+
+    // Close modals when clicking the dark backdrop
+    ["card-modal", "settings-modal", "end-day-modal", "rewards-modal", "trophy-modal", "history-modal", "quota-modal", "confirm-modal"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("click", (e) => {
+          if (e.target === el) closeModal(id);
+        });
+      }
+    });
+
+    // Reconcile cloud sync whenever returning to tab/app or regaining internet
+    window.addEventListener("focus", triggerFocusReconcile);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") triggerFocusReconcile();
+    });
+    window.addEventListener("online", () => {
+      showToast("Back online — checking Cloud Sync...", "info");
+      reconcileWithGist(true);
+    });
+
+    // Boot application
+    window.addEventListener("DOMContentLoaded", () => {
+      state = loadState();
+      if (runAutomatedCycles()) {
+        saveState(false);
+      }
+      renderAll();
+
+      const creds = loadSyncCreds();
+      if (creds.token && creds.gistId) {
+        reconcileWithGist(true);
+      } else {
+        setSyncStatus("local");
+      }
+    });
+  </script>
+</body>
+</html>
